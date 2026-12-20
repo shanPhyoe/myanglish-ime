@@ -17,5 +17,11 @@ let package = Package(
             name: "myanglish",
             dependencies: ["MyanglishCore"]
         ),
+
+        // Automatic checks for the engine: `swift test`
+        .testTarget(
+            name: "MyanglishCoreTests",
+            dependencies: ["MyanglishCore"]
+        ),
     ]
 )
