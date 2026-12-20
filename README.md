@@ -19,8 +19,8 @@ mingalarbar  →  မင်္ဂလာပါ
 
 | # | Branch | Result |
 |---|---|---|
-| 0 | `00-setup` | Repo, README, license |
-| 1 | `01-swift-basics` | Command-line tool: `min` → `မင်` |
+| 0 | `main` (first commit) | Repo, README, license |
+| 1 | `01-swift-basics` | Command-line tool + tests: `karr` → `ကား` |
 | 2 | `02-syllable-rules` | Consonant, vowel, and final mapping rules |
 | 3 | `03-segmenter` | Split `kyayzutinbartal` into syllables |
 | 4 | `04-input-method-shell` | Empty keyboard that shows up in macOS |

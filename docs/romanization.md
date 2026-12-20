@@ -17,11 +17,11 @@ How each Burmese syllable is typed. The engine reads these tables.
 
 | Sound | Short | Low | High |
 |---|---|---|---|
-| a | က `ka` | ကာ `kar` | ကား `karr` |
+| a | က `ka` | ကာ `kar`, `kr` | ကား `karr`, `kar`, `kr` |
 | i | ကိ `ki` | ကီ `kee`, `ke` | ကီး `keee`, `kee` |
-| u | ကု `ku` | ကူ `koo` | ကူး `kooo`, `koo` |
+| u | ကု `ku` | ကူ `koo`, `kuu` | ကူး `kooo`, `koo`, `kuu`, `ku` |
 | ay | ကေ့ `kayh` | ကေ `kay` | ကေး `kayy` |
-| eh | ကဲ့ `kalh` | ကယ် `kal` | ကဲ `kall` |
+| eh | ကဲ့ `kalh`, `kae` | ကယ် `kal` | ကဲ `kall` |
 | aw | ကော့ `kawh` | ကော် `kaw` | ကော `kaww` |
 | o | ကို့ `koh` | ကို `ko` | ကိုး `koe` |
 
@@ -31,10 +31,21 @@ How each Burmese syllable is typed. The engine reads these tables.
 |---|---|---|---|
 | an | ကန့် `kanh`, `kant` | ကန် `kan` | ကန်း `kann`, `ken`, `kan` |
 | in | ကင့် `kinh`, `kint`, `kink` | ကင် `kin` | ကင်း `kinn`, `kin`, `king` |
-| ein | ကိန့် `kaint`, `keinh`, `keint` | ကိန် `kein`, `kain` | ကိန်း `keinn`, `kein`, `kain` |
+| ein | ကိန့် `kaint`, `keinh`, `keint` | ကိန် `kein`, `kain`, `keain` | ကိန်း `keinn`, `kein`, `kain`, `keain` |
 | on | ကုန့် `kont`, `konh`, `koont` | ကုန် `kon` | ကုန်း `konn`, `kon` |
 | aung | ကောင့် `kount`, `kaunt`, `kaungh` | ကောင် `kaung`, `kong` | ကောင်း `kaungg`, `kaung`, `kong` |
 | ine | ကိုင့် `kaingh` | ကိုင် `kaing`, `kine`, `kai`, `ki` | ကိုင်း `kaingg`, `kaing`, `kine`, `kai` |
+
+## Same sound, different spelling
+
+These Burmese spellings sound the same as a row above, so they use the same Myanglish spellings and show up as extra candidates.
+
+| Sound | Main row | Also matches |
+|---|---|---|
+| an | ကန့် ကန် ကန်း | ကမ့် ကမ် ကမ်း · ကံ့ ကံ ကံး |
+| ein | ကိန့် ကိန် ကိန်း | ကိမ့် ကိမ် ကိမ်း |
+| on | ကုန့် ကုန် ကုန်း | ကုမ့် ကုမ် ကုမ်း |
+| i | ကိ ကီ ကီး | ကည့် ကည် ကည်း |
 
 ## Stop endings (one tone only, shown with က)
 
@@ -56,11 +67,13 @@ How each Burmese syllable is typed. The engine reads these tables.
 
 | Typed | Candidates |
 |---|---|
+| `kar`, `kr` | ကာ, ကား |
 | `kee` | ကီ, ကီး |
-| `koo` | ကူ, ကူး |
+| `koo`, `kuu` | ကူ, ကူး |
+| `ku` | ကု, ကူး |
 | `kan` | ကန်, ကန်း |
 | `kin` | ကင်, ကင်း |
-| `kein`, `kain` | ကိန်, ကိန်း |
+| `kein`, `kain`, `keain` | ကိန်, ကိန်း |
 | `kon` | ကုန်, ကုန်း |
 | `kaung`, `kong` | ကောင်, ကောင်း |
 | `kaing`, `kine`, `kai` | ကိုင်, ကိုင်း |
@@ -73,6 +86,8 @@ How each Burmese syllable is typed. The engine reads these tables.
 ## Consonants
 
 Every vowel rule above works with every consonant: `k` + `arr` = ကား, `l` + `arr` = လား.
+
+**Chat shorthand:** consonant + `r` = the `ar` sound: `lr` = လာ / လား, `ngr` = ငါ.
 
 | Group | Burmese → typed |
 |---|---|
