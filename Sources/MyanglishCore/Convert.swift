@@ -1,11 +1,11 @@
-let syllables: [String: String] = [
-    "ka": "က",
-    "kar": "ကာ",
-    "karr": "ကား",
-]
+/// All Burmese syllables a Myanglish spelling could mean, most likely first.
+/// Returns an empty list if the spelling is unknown.
+public func candidates(for input: String) -> [String] {
+    syllableTable[input] ?? []
+}
 
-/// Converts one Myanglish syllable to Burmese.
-/// Returns the input unchanged if we don't know it yet.
+/// The best single guess for a Myanglish spelling.
+/// Returns the input unchanged if the spelling is unknown.
 public func convert(_ input: String) -> String {
-    return syllables[input] ?? input
+    candidates(for: input).first ?? input
 }
