@@ -38,10 +38,14 @@ func medialConsonants() -> [Consonant] {
 
     for medial in medials {
         for consonant in consonants {
-            if !medial.consonants.contains(consonant.burmese) { continue }
+            if !medial.consonants.contains(consonant.burmese) {
+                continue
+            }
             result.append(Consonant(
                 burmese: consonant.burmese + medial.burmese,
-                spellings: consonant.spellings.map { $0 + medial.suffix }
+                spellings: consonant.spellings.map {
+                    $0 + medial.suffix
+                }
             ))
         }
     }
