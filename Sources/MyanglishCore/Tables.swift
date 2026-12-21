@@ -98,6 +98,8 @@ let vowels: [Vowel] = [
     Vowel(tone: .short, burmese: "ုမ့်", spellings: ["ont", "oont", "onh"]),
     Vowel(tone: .low, burmese: "ုမ်", spellings: ["ome", "one"]),
     Vowel(tone: .high, burmese: "ုမ်း", spellings: ["ome", "one"]),
+    // on, also spelled ွန် (ကွန်)
+    Vowel(tone: .low, burmese: "ွန်", spellings: ["on"]),
     // aung
     Vowel(tone: .short, burmese: "ောင့်", spellings: ["ount", "aunt", "aungh"]),
     Vowel(tone: .low, burmese: "ောင်", spellings: ["aung", "ong"]),
@@ -118,4 +120,35 @@ let vowels: [Vowel] = [
     Vowel(tone: .short, burmese: "ုပ်", spellings: ["ope", "ote", "oke", "ode"]),
     Vowel(tone: .short, burmese: "ောက်", spellings: ["out", "auk"]),
     Vowel(tone: .short, burmese: "ိုက်", spellings: ["ite", "ike"]),
+]
+
+let medials: [Medial] = [
+    // ယပင့်
+    Medial(burmese: "ျ", suffix: "y", consonants: ["က", "ခ", "ဂ", "ပ", "ဖ", "ဗ", "ဘ", "မ", "လ"]),
+    // ရရစ်
+    Medial(burmese: "ြ", suffix: "y", consonants: ["က", "ခ", "ဂ", "ပ", "ဖ", "ဗ", "ဘ", "မ"]),
+    // ဝဆွဲ
+    Medial(burmese: "ွ", suffix: "w", consonants: [
+        "က", "ခ", "ဂ", "င", "စ", "ဆ", "ဇ", "ည", "တ", "ထ", "ဒ", "န",
+        "ပ", "ဖ", "ဗ", "ဘ", "မ", "ယ", "ရ", "လ", "သ", "ဟ",
+    ]),
+]
+
+/// Clusters whose sound changes, so their spelling can't be built from the parts.
+let specialClusters: [Consonant] = [
+    Consonant(burmese: "ချ", spellings: ["ch"]),
+    Consonant(burmese: "ခြ", spellings: ["ch"]),
+    Consonant(burmese: "ဂျ", spellings: ["j"]),
+    Consonant(burmese: "ဂြ", spellings: ["j"]),
+    Consonant(burmese: "ရှ", spellings: ["sh"]),
+    Consonant(burmese: "လျှ", spellings: ["sh"]),
+    Consonant(burmese: "သျှ", spellings: ["sh"]),
+    Consonant(burmese: "ငြ", spellings: ["ny"]),
+    // ဟထိုး: "h" before or after the consonant
+    Consonant(burmese: "မှ", spellings: ["hm", "mh"]),
+    Consonant(burmese: "နှ", spellings: ["hn", "nh"]),
+    Consonant(burmese: "လှ", spellings: ["hl", "lh"]),
+    Consonant(burmese: "ငှ", spellings: ["hng", "ngh"]),
+    Consonant(burmese: "ညှ", spellings: ["hny", "nyh"]),
+    Consonant(burmese: "ဝှ", spellings: ["hw", "wh"]),
 ]

@@ -49,6 +49,7 @@ These Burmese spellings sound like a row above and show up as extra candidates.
 | an (ံ) | ကံ့ `kant`, `kanh` | ကံ `kan` | — |
 | ein (ိမ်) | ကိမ့် `kaint`, `keinh`, `keint` | ကိမ် `kein`, `kain`, `keain` | ကိမ်း `kame` |
 | on (ုမ်) | ကုမ့် `kont`, `koont`, `konh` | ကုမ် `kome`, `kone` | ကုမ်း `kome`, `kone` |
+| on (ွန်) | — | ကွန် `kon` | — |
 
 ## Stop endings (one tone only, shown with က)
 

@@ -21,7 +21,7 @@ mingalarbar  →  မင်္ဂလာပါ
 |---|---|---|
 | 0 | `main` (first commit) | Repo, README, license |
 | 1 | `01-swift-basics` | Command-line tool + tests: `karr` → `ကား` |
-| 2 | `02-syllable-rules` | Consonant, vowel, and final mapping rules |
+| 2 | `02-syllable-rules` | Spec as Swift data; generator builds 1,700+ spellings with candidates |
 | 3 | `03-segmenter` | Split `kyayzutinbartal` into syllables |
 | 4 | `04-input-method-shell` | Empty keyboard that shows up in macOS |
 | 5 | `05-wire-engine` | Typing + space gives Burmese |

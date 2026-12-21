@@ -21,3 +21,11 @@ struct Vowel {
     let burmese: String
     let spellings: [String]
 }
+
+/// A medial mark (ယပင့်, ရရစ်, ဝဆွဲ) and the consonants it can join.
+/// ျ + k → ကျ, typed "k" + "y" = "ky"
+struct Medial {
+    let burmese: String
+    let suffix: String
+    let consonants: Set<String>
+}

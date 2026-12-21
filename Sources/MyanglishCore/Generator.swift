@@ -14,7 +14,7 @@ let tallAConsonants: Set<String> = ["ခ", "ဂ", "င", "ဒ", "ပ", "ဝ"]
 func buildTable() -> [String: [String]] {
     var table: [String: [String]] = [:]
 
-    for consonant in consonants {
+    for consonant in consonants + medialConsonants() + specialClusters {
         for vowel in vowels {
             var vowelMark = vowel.burmese
             if tallAConsonants.contains(consonant.burmese) {
@@ -30,4 +30,21 @@ func buildTable() -> [String: [String]] {
     }
 
     return table
+}
+
+/// Every consonant + medial pair that Burmese allows.  က + ျ → ကျ, spelled "ky"
+func medialConsonants() -> [Consonant] {
+    var result: [Consonant] = []
+
+    for medial in medials {
+        for consonant in consonants {
+            if !medial.consonants.contains(consonant.burmese) { continue }
+            result.append(Consonant(
+                burmese: consonant.burmese + medial.burmese,
+                spellings: consonant.spellings.map { $0 + medial.suffix }
+            ))
+        }
+    }
+
+    return result
 }

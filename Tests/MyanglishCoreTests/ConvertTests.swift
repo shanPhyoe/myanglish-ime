@@ -63,3 +63,26 @@ func testWordFirstChoice(typed: String, expected: String) {
 func testWordIsACandidate(typed: String, expected: String) {
     #expect(candidates(for: typed).contains(expected))
 }
+
+// MARK: medials
+
+@Test(arguments: [
+    ("kyaung", "ကျောင်း"),
+    ("pyaw", "ပြော"),
+    ("myan", "မြန်"),
+    ("kyi", "ကြည့်"),
+    ("kyee", "ကြီး"),
+    ("kwar", "ကွာ"),
+])
+func medialIsACandidate(typed: String, expected: String) {
+    #expect(candidates(for: typed).contains(expected))
+}
+
+@Test(arguments: [
+    ("hmar", "မှာ"),
+    ("mhar", "မှာ"),
+    ("chit", "ချစ်"),
+])
+func specialClusterFirstChoice(typed: String, expected: String) {
+    #expect(convert(typed) == expected)
+}
