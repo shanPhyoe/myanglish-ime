@@ -6,11 +6,14 @@ if words.isEmpty {
     print("Usage: swift run myanglish <myanglish word>")
 } else {
     for word in words {
-        let options = candidates(for: word)
-        if options.isEmpty {
+        guard let best = segment(word).first else {
             print("\(word) → (unknown)")
+            continue
+        }
+        if best.count == 1 {
+            print("\(word) → \(candidates(for: word).joined(separator: "  "))")
         } else {
-            print("\(word) → \(options.joined(separator: "  "))")
+            print("\(word) → \(best.joined(separator: " · ")) → \(convertPhrase(word))")
         }
     }
 }
