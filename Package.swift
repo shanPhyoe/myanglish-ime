@@ -13,6 +13,11 @@ let package = Package(
             dependencies: ["MyanglishCore"]
         ),
 
+        .executableTarget(
+            name: "MyanglishIME",
+            dependencies: ["MyanglishCore"]
+        ),
+
         .testTarget(
             name: "MyanglishCoreTests",
             dependencies: ["MyanglishCore"]

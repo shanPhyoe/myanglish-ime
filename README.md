@@ -29,6 +29,14 @@ mingalarbar  →  မင်္ဂလာပါ
 | 7 | `07-dictionary` | Ranked word dictionary |
 | 8 | `08-user-learning` | Remembers what the user picks |
 
+## Install
+
+```sh
+./scripts/install.sh
+```
+
+Then: System Settings → Keyboard → Input Sources → Edit → **+** → Burmese → **Myanglish**.
+
 ## License
 
 MIT

@@ -1,8 +1,6 @@
 import Testing
 import MyanglishCore
 
-// MARK: segment: the best split
-
 @Test(arguments: [
     ("myanmar", ["myan", "mar"]),
     ("htamin", ["hta", "min"]),
@@ -27,8 +25,6 @@ func bestSplit(typed: String, expected: [String]) {
 @Test func unknownCannotBeSplit() {
     #expect(segment("xyz") == [])
 }
-
-// MARK: convertPhrase: whole phrases
 
 @Test func phraseWithoutSpaces() {
     #expect(convertPhrase("chittal") == "ချစ်တယ်")
