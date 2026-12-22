@@ -67,12 +67,7 @@ public func convertPhrase(_ input: String) -> String {
         String(word)
     }
     let converted = words.map { word in
-        guard let best = segment(word).first else {
-            return word
-        }
-        return best.map { piece in
-            convert(piece)
-        }.joined()
+        phraseCandidates(for: word).first ?? word
     }
     return converted.joined()
 }

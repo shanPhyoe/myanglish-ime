@@ -1,14 +1,35 @@
 import Testing
 @testable import MyanglishCore
 
-@Test func singleSyllableGivesItsCandidates() {
-    #expect(phraseCandidates(for: "kar") == ["ကာ", "ကား"])
+@Test(arguments: [
+    ("myanmar", "မြန်မာ"),
+    ("htamin", "ထမင်း"),
+    ("mingalarbar", "မင်္ဂလာပါ"),
+    ("barlal", "ဘာလဲ"),
+    ("hotekae", "ဟုတ်ကဲ့"),
+    ("chittal", "ချစ်တယ်"),
+    ("kyayzutinbartal", "ကျေးဇူးတင်ပါတယ်"),
+    ("thammata", "သမ္မတ"),
+    ("kamba", "ကမ္ဘာ့"),
+])
+func dictionaryPicksRealWord(typed: String, expected: String) {
+    #expect(phraseCandidates(for: typed).first == expected)
 }
 
-@Test func phraseMixesEachSyllable() {
-    let results = phraseCandidates(for: "kartal")
-    #expect(results.first == "ကာတယ်")
-    #expect(results.contains("ကားတယ်"))
+@Test func singleSyllableShowsBothTones() {
+    let results = phraseCandidates(for: "kar")
+    #expect(results.contains("ကာ"))
+    #expect(results.contains("ကား"))
+}
+
+@Test func soundChangeOnlyInsideWords() {
+    #expect(phraseCandidates(for: "bar").first == "ဘာ")
+    #expect(phraseCandidates(for: "kabar").contains("ကပါ"))
+}
+
+@Test func kinziMatchesPlainSpelling() {
+    #expect(normalize("မင်္ဂလာ") == "မင်ဂလာ")
+    #expect(wordList.lookup("မင်ဂလာ")?.word == "မင်္ဂလာ")
 }
 
 @Test func firstCandidateMatchesConvertPhrase() {
@@ -30,8 +51,9 @@ import Testing
     #expect(phraseCandidates(for: "xyz").isEmpty)
 }
 
-@Test func combinationsKeepOrder() {
-    #expect(combinations(of: [["a", "b"], ["1", "2"]]) == ["a1", "a2", "b1", "b2"])
+@Test func emptyHasNoPhraseCandidates() {
+    #expect(phraseCandidates(for: "").isEmpty)
+    #expect(Composer().candidates.isEmpty)
 }
 
 @Test func pickChoosesByNumber() {
@@ -39,7 +61,8 @@ import Testing
     for letter in "kar" {
         composer.type(letter)
     }
-    #expect(composer.pick(1) == "ကား")
+    let second = composer.candidates[1]
+    #expect(composer.pick(1) == second)
     #expect(composer.isEmpty)
 }
 
@@ -49,9 +72,4 @@ import Testing
         composer.type(letter)
     }
     #expect(composer.pick(0) == "xyz")
-}
-
-@Test func emptyHasNoPhraseCandidates() {
-    #expect(phraseCandidates(for: "").isEmpty)
-    #expect(Composer().candidates.isEmpty)
 }

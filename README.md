@@ -37,6 +37,15 @@ mingalarbar  →  မင်္ဂလာပါ
 
 Then: System Settings → Keyboard → Input Sources → Edit → **+** → Burmese → **Myanglish**.
 
+## Word list
+
+Word frequencies come from [myWord](https://github.com/ye-kyaw-thu/myWord) by Ye Kyaw Thu (MIT, see `data/myWord-LICENSE.txt`). To rebuild `WordData.swift`:
+
+```sh
+curl -LO https://raw.githubusercontent.com/ye-kyaw-thu/myWord/main/dict_ver1/unigram-word.txt
+swift scripts/make-words.swift unigram-word.txt
+```
+
 ## License
 
 MIT

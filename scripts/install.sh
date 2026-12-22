@@ -12,6 +12,7 @@ mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp .build/release/MyanglishIME "$APP/Contents/MacOS/"
 cp IME/Info.plist "$APP/Contents/"
 cp IME/icon.tiff "$APP/Contents/Resources/"
+cp data/myWord-LICENSE.txt "$APP/Contents/Resources/"
 codesign --force --sign - "$APP"
 
 pkill -x MyanglishIME || true
