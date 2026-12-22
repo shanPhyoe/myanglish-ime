@@ -1,16 +1,9 @@
-// Splits a run of Myanglish letters into syllables.
-//   "kyayzutinbartal" → ["kyay", "zu", "tin", "bar", "tal"]
-
-/// The longest spelling in the table. No syllable piece can be longer.
 let maxSpellingLength = syllableTable.keys.map { key in
     key.count
 }.max() ?? 0
 
-/// How many ways to split we keep at each step. Keeps long input fast.
 let maxSplits = 5
 
-/// Every way to split `input` into known syllables, best first.
-/// Returns an empty list if the input can't be split.
 public func segment(_ input: String) -> [[String]] {
     let letters = Array(input.lowercased())
     var memo: [Int: [[String]]] = [:]
@@ -45,10 +38,6 @@ public func segment(_ input: String) -> [[String]] {
     return splits(from: 0)
 }
 
-/// Ranks two ways of splitting the same letters.
-/// 1. Fewer syllables that start with a vowel ("htam·in" loses to "hta·min")
-/// 2. Fewer syllables overall
-/// 3. Longer pieces first ("min·ga" beats "mi·nga")
 func isBetterSplit(_ a: [String], _ b: [String]) -> Bool {
     let scoreA = (vowelStarts(a), a.count)
     let scoreB = (vowelStarts(b), b.count)
@@ -64,7 +53,6 @@ func isBetterSplit(_ a: [String], _ b: [String]) -> Bool {
     return lengthsA.lexicographicallyPrecedes(lengthsB, by: >)
 }
 
-/// How many pieces start with a vowel letter, like "in" or "ar".
 func vowelStarts(_ pieces: [String]) -> Int {
     pieces.filter { piece in
         if let first = piece.first {
@@ -74,9 +62,6 @@ func vowelStarts(_ pieces: [String]) -> Int {
     }.count
 }
 
-/// Converts a whole phrase: splits each word into syllables and
-/// picks the first candidate for each.  "chit tal" → "ချစ်တယ်"
-/// Words that can't be split are kept as typed.
 public func convertPhrase(_ input: String) -> String {
     let words = input.split(separator: " ").map { word in
         String(word)

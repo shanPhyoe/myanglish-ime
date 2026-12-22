@@ -1,8 +1,6 @@
 import Testing
 import MyanglishCore
 
-// MARK: convert: the best single guess
-
 @Test func shortTone() {
     #expect(convert("ka") == "က")
 }
@@ -18,8 +16,6 @@ import MyanglishCore
 @Test func unknownStaysSame() {
     #expect(convert("xyz") == "xyz")
 }
-
-// MARK: candidates: every possible meaning
 
 @Test func plainSpellingShowsLowAndHigh() {
     #expect(candidates(for: "kar") == ["ကာ", "ကား"])
@@ -38,8 +34,6 @@ import MyanglishCore
     #expect(convert("a") == "အ")
     #expect(candidates(for: "ein").contains("အိမ်"))
 }
-
-// MARK: words from the 20-word test list (single syllables, no medials yet)
 
 @Test(arguments: [
     ("ma", "မ"),
@@ -63,8 +57,6 @@ func testWordFirstChoice(typed: String, expected: String) {
 func testWordIsACandidate(typed: String, expected: String) {
     #expect(candidates(for: typed).contains(expected))
 }
-
-// MARK: medials
 
 @Test(arguments: [
     ("kyaung", "ကျောင်း"),

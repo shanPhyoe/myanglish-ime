@@ -1,14 +1,7 @@
 import Foundation
 
-// Combines every consonant with every vowel, so nobody types 1,300 rows by hand.
-//   k + arr  →  "karr": ["ကား"]
-//   k + ar   →  "kar":  ["ကာ", "ကား"]
-
-/// Every Myanglish spelling → all Burmese syllables it could mean.
-/// Built once, the first time it is used.
 let syllableTable: [String: [String]] = buildTable()
 
-/// After these consonants, ာ is written as the tall ါ:  ငါ, ပါ, ပေါ်
 let tallAConsonants: Set<String> = ["ခ", "ဂ", "င", "ဒ", "ပ", "ဝ"]
 
 func buildTable() -> [String: [String]] {
@@ -32,7 +25,6 @@ func buildTable() -> [String: [String]] {
     return table
 }
 
-/// Every consonant + medial pair that Burmese allows.  က + ျ → ကျ, spelled "ky"
 func medialConsonants() -> [Consonant] {
     var result: [Consonant] = []
 
