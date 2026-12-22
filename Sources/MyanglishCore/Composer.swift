@@ -18,8 +18,17 @@ public struct Composer {
         }
     }
 
+    public var candidates: [String] {
+        phraseCandidates(for: typed)
+    }
+
     public mutating func commit() -> String {
-        let result = convertPhrase(typed)
+        pick(0)
+    }
+
+    public mutating func pick(_ index: Int) -> String {
+        let choices = candidates
+        let result = index < choices.count ? choices[index] : burmeseNumber(typed)
         typed = ""
         return result
     }

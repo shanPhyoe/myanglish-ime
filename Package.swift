@@ -15,7 +15,8 @@ let package = Package(
 
         .executableTarget(
             name: "MyanglishIME",
-            dependencies: ["MyanglishCore"]
+            dependencies: ["MyanglishCore"],
+            swiftSettings: [.swiftLanguageMode(.v5)]
         ),
 
         .testTarget(
