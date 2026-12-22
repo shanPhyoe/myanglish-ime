@@ -19,9 +19,9 @@ The source of truth is `Sources/MyanglishCore/Tables.swift`. These tables mirror
 
 | Sound | Short | Low | High |
 |---|---|---|---|
-| a | က `ka` | ကာ `kr`, `kar` | ကား `kr`, `kar`, `karr` |
+| a | က `ka`, ကာ့ `ka` | ကာ `kr`, `kar` | ကား `kr`, `kar`, `karr` |
 | i | ကိ `ki` | ကီ `ki`, `ke`, `kee` | ကီး `kee`, `keee` |
-| u | ကု `ku` | ကူ `kuu`, `koo` | ကူး `kue`, `kuu`, `koo` |
+| u | ကု `ku` | ကူ `kuu`, `koo` | ကူး `kue`, `kuu`, `koo`, `ku` |
 | ay | ကေ့ `kae`, `kaye`, `kayh` | ကေ `kay`, `kai` | ကေး `kay`, `kayy` |
 | eh | ကဲ့ `kae`, `kalt` | ကယ် `kal`, `kl` | ကဲ `kal`, `kl` |
 | aw | ကော့ `kot`, `kort`, `kawh`, `kawt` | ကော် `kaw`, `kor` | ကော `kaw`, `kaww`, `kall` |

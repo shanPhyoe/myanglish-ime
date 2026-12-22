@@ -1,33 +1,110 @@
+import Foundation
+
 public let maxCandidates = 9
 
+let maxWordSyllables = 4
+let beamWidth = 20
+let soundChangeScore = log(0.3)
+let midVowelScore = log(0.01)
+let soundChanges = [("b", "p"), ("d", "t"), ("g", "k"), ("z", "s")]
+
+struct Phrase {
+    let text: String
+    let score: Double
+}
+
 public func phraseCandidates(for input: String) -> [String] {
-    guard !input.isEmpty, let best = segment(input).first else {
+    if input.isEmpty {
         return []
     }
-    let choices = best.map { piece in
-        candidates(for: piece)
+    var phrases: [Phrase] = []
+    for split in segment(input) {
+        phrases += rankedPhrases(for: split)
     }
-    var results: [String] = []
-    for phrase in combinations(of: choices) {
-        if !results.contains(phrase) {
-            results.append(phrase)
+    return best(phrases, keep: maxCandidates).map { phrase in
+        phrase.text
+    }
+}
+
+func rankedPhrases(for pieces: [String]) -> [Phrase] {
+    var phrasesEndingAt: [[Phrase]] = Array(repeating: [], count: pieces.count + 1)
+    phrasesEndingAt[0] = [Phrase(text: "", score: 0)]
+    for start in 0..<pieces.count {
+        let beginnings = phrasesEndingAt[start]
+        if beginnings.isEmpty {
+            continue
+        }
+        for (end, word) in words(in: pieces, from: start) {
+            for beginning in beginnings {
+                phrasesEndingAt[end].append(Phrase(text: beginning.text + word.text, score: beginning.score + word.score))
+            }
+        }
+        for end in (start + 1)...pieces.count {
+            phrasesEndingAt[end] = best(phrasesEndingAt[end], keep: beamWidth)
+        }
+    }
+    return phrasesEndingAt[pieces.count]
+}
+
+func words(in pieces: [String], from start: Int) -> [(end: Int, word: Phrase)] {
+    var results: [(end: Int, word: Phrase)] = []
+    var partials = [Phrase(text: "", score: 0)]
+    let last = min(start + maxWordSyllables, pieces.count)
+    for index in start..<last {
+        var next: [Phrase] = []
+        for partial in partials {
+            for option in options(for: pieces[index], allowSoundChange: index > 0) {
+                let text = partial.text + option.text
+                if wordList.couldStartWord(text) {
+                    next.append(Phrase(text: text, score: partial.score + option.score))
+                }
+                if let found = wordList.lookup(text) {
+                    results.append((index + 1, Phrase(text: found.word, score: found.score + partial.score + option.score)))
+                }
+            }
+        }
+        partials = next
+        if partials.isEmpty {
+            break
+        }
+    }
+    for option in options(for: pieces[start], allowSoundChange: false) where wordList.lookup(option.text) == nil {
+        let penalty = start > 0 && option.text.hasPrefix("အ") ? midVowelScore : 0
+        results.append((start + 1, Phrase(text: option.text, score: wordList.unknownScore + penalty)))
+    }
+    return results
+}
+
+func options(for piece: String, allowSoundChange: Bool) -> [Phrase] {
+    var results = candidates(for: piece).map { syllable in
+        Phrase(text: syllable, score: allowSoundChange && syllable.hasPrefix("အ") ? midVowelScore : 0)
+    }
+    if !allowSoundChange {
+        return results
+    }
+    for (spoken, written) in soundChanges where piece.hasPrefix(spoken) {
+        let changed = written + piece.dropFirst(spoken.count)
+        for syllable in candidates(for: changed) {
+            results.append(Phrase(text: syllable, score: soundChangeScore))
         }
     }
     return results
 }
 
-func combinations(of choices: [[String]]) -> [String] {
-    guard let first = choices.first else {
-        return [""]
+func best(_ phrases: [Phrase], keep limit: Int) -> [Phrase] {
+    let sorted = phrases.enumerated().sorted { a, b in
+        if a.element.score != b.element.score {
+            return a.element.score > b.element.score
+        }
+        return a.offset < b.offset
     }
-    let rest = combinations(of: Array(choices.dropFirst()))
-    var results: [String] = []
-    for syllable in first {
-        for ending in rest {
-            results.append(syllable + ending)
-            if results.count == maxCandidates {
-                return results
-            }
+    var seen: Set<String> = []
+    var results: [Phrase] = []
+    for (_, phrase) in sorted where !seen.contains(phrase.text) {
+        seen.insert(phrase.text)
+        results.append(phrase)
+        if results.count == limit {
+            break
         }
     }
     return results

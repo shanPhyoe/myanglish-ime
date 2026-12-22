@@ -1,5 +1,11 @@
 public struct Composer {
-    public private(set) var typed = ""
+    public private(set) var typed = "" {
+        didSet {
+            candidates = phraseCandidates(for: typed)
+        }
+    }
+
+    public private(set) var candidates: [String] = []
 
     public init() {
     }
@@ -18,17 +24,12 @@ public struct Composer {
         }
     }
 
-    public var candidates: [String] {
-        phraseCandidates(for: typed)
-    }
-
     public mutating func commit() -> String {
         pick(0)
     }
 
     public mutating func pick(_ index: Int) -> String {
-        let choices = candidates
-        let result = index < choices.count ? choices[index] : burmeseNumber(typed)
+        let result = index < candidates.count ? candidates[index] : burmeseNumber(typed)
         typed = ""
         return result
     }

@@ -10,10 +10,7 @@ if words.isEmpty {
             print("\(word) → (unknown)")
             continue
         }
-        if best.count == 1 {
-            print("\(word) → \(candidates(for: word).joined(separator: "  "))")
-        } else {
-            print("\(word) → \(best.joined(separator: " · ")) → \(convertPhrase(word))")
-        }
+        let choices = phraseCandidates(for: word)
+        print("\(word) → \(best.joined(separator: " · ")) → \(choices.joined(separator: "  "))")
     }
 }
