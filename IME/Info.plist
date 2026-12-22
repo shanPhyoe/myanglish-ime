@@ -33,6 +33,8 @@
 		<string>Mymr</string>
 		<string>Latn</string>
 	</array>
+	<key>TISIconIsTemplate</key>
+	<true/>
 	<key>tsInputMethodIconFileKey</key>
 	<string>icon.tiff</string>
 </dict>
