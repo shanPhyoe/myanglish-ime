@@ -22,7 +22,7 @@ The source of truth is `Sources/MyanglishCore/Tables.swift`. These tables mirror
 | a | က `ka`, ကာ့ `ka` | ကာ `kr`, `kar` | ကား `kr`, `kar`, `karr` |
 | i | ကိ `ki` | ကီ `ki`, `ke`, `kee` | ကီး `kee`, `keee` |
 | u | ကု `ku` | ကူ `kuu`, `koo` | ကူး `kue`, `kuu`, `koo`, `ku` |
-| ay | ကေ့ `kae`, `kaye`, `kayh` | ကေ `kay`, `kai` | ကေး `kay`, `kayy` |
+| ay | ကေ့ `kae`, `kaye`, `kayh` | ကေ `kay`, `kai`, `ke` | ကေး `kay`, `kayy` |
 | eh | ကဲ့ `kae`, `kalt` | ကယ် `kal`, `kl` | ကဲ `kal`, `kl` |
 | aw | ကော့ `kot`, `kort`, `kawh`, `kawt` | ကော် `kaw`, `kor` | ကော `kaw`, `kaww`, `kall` |
 | o | ကို့ `koh` | ကို `ko` | ကိုး `koe` |
@@ -96,7 +96,7 @@ Every vowel rule above works with every consonant: `k` + `arr` = ကား, `l` 
 | others | ယ `y` · ရ `y`, `r` · လ `l` · ဝ `w` · သ `th` · ဟ `h` |
 | vowel carrier | အ has no letter: `ar` = အာ, `ein` = အိမ် |
 
-**Rare letters** (ဋ ဌ ဍ ဎ ဏ ဠ, mostly Pali loan words) only appear as candidates, never as the first pick.
+**Rare letters** (mostly Pali loan words) share a spelling with their common twin: ဋ `t` · ဌ `ht` · ဍ ဎ `d` · ဏ `n` · ဠ `l`. ဏ် is also an `an` ending, after န်, မ်, ံ. They come after the common letter, so they are only first when the dictionary knows the word (`dandaryi` → ဒဏ္ဍာရီ).
 
 **Shared spellings** (show candidates): `s` = စ/ဆ, `g` = ဂ/ဃ, `z` = ဇ/ဈ, `d` = ဒ/ဓ, `b` = ဗ/ဘ, `y` = ယ/ရ.
 
@@ -129,3 +129,4 @@ Whole words typed as English or loan words. These are not syllable rules.
 | `car` | ကား | car |
 | `count` | ကောင့် | (sounds like English "count") |
 | `kg` | ကောင်, ကောင်း | chat shorthand |
+| `myi` | မည် | spoken form of မည် |

@@ -11,6 +11,12 @@ import Testing
     ("kyayzutinbartal", "ကျေးဇူးတင်ပါတယ်"),
     ("thammata", "သမ္မတ"),
     ("kamba", "ကမ္ဘာ့"),
+    ("hlwam", "လွှမ်း"),
+    ("shway", "ရွှေ"),
+    ("myi", "မည်"),
+    ("car", "ကား"),
+    ("dandaryi", "ဒဏ္ဍာရီ"),
+    ("shwe", "ရွှေ"),
 ])
 func dictionaryPicksRealWord(typed: String, expected: String) {
     #expect(phraseCandidates(for: typed).first == expected)
