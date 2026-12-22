@@ -10,7 +10,6 @@ enum KeyCode {
     static let keypadEnter: UInt16 = 76
     static let down: UInt16 = 125
     static let up: UInt16 = 126
-    static let numbers: [UInt16] = [18, 19, 20, 21, 23, 22, 26, 28, 25]
 }
 
 let noReplacement = NSRange(location: NSNotFound, length: 0)
@@ -18,6 +17,7 @@ let noReplacement = NSRange(location: NSNotFound, length: 0)
 @objc(MyanglishInputController)
 class MyanglishInputController: IMKInputController {
     private var composer = Composer()
+    private var highlighted = 0
 
     override func handle(_ event: NSEvent!, client sender: Any!) -> Bool {
         guard let event, event.type == .keyDown, let client = sender as? IMKTextInput else {
@@ -31,6 +31,7 @@ class MyanglishInputController: IMKInputController {
 
         if let letter = event.characters?.first, letter.isASCII, letter.isLetter {
             composer.type(letter)
+            highlighted = 0
             refresh(client)
             return true
         }
@@ -38,6 +39,7 @@ class MyanglishInputController: IMKInputController {
         if let key = event.characters?.first, key.isASCII, let digit = key.wholeNumberValue {
             if composer.candidates.isEmpty {
                 composer.type(key)
+                highlighted = 0
                 refresh(client)
                 return true
             }
@@ -59,10 +61,15 @@ class MyanglishInputController: IMKInputController {
 
         switch event.keyCode {
         case KeyCode.space, KeyCode.enter, KeyCode.keypadEnter:
-            insert(composer.pick(highlightedIndex()), into: client)
+            insert(composer.pick(highlighted), into: client)
             return true
-        case KeyCode.up, KeyCode.down:
-            candidatesWindow.interpretKeyEvents([event])
+        case KeyCode.up:
+            highlighted = max(highlighted - 1, 0)
+            refresh(client)
+            return true
+        case KeyCode.down:
+            highlighted = min(highlighted + 1, max(composer.candidates.count - 1, 0))
+            refresh(client)
             return true
         case KeyCode.escape:
             composer.cancel()
@@ -70,24 +77,13 @@ class MyanglishInputController: IMKInputController {
             return true
         case KeyCode.delete:
             composer.deleteBackward()
+            highlighted = 0
             refresh(client)
             return true
         default:
             insert(composer.commit(), into: client)
             return false
         }
-    }
-
-    override func candidates(_ sender: Any!) -> [Any]! {
-        composer.candidates
-    }
-
-    override func candidateSelected(_ candidateString: NSAttributedString!) {
-        guard let client = client(), let candidateString else {
-            return
-        }
-        let index = composer.candidates.firstIndex(of: candidateString.string) ?? 0
-        insert(composer.pick(index), into: client)
     }
 
     override func commitComposition(_ sender: Any!) {
@@ -97,27 +93,32 @@ class MyanglishInputController: IMKInputController {
         insert(composer.commit(), into: client)
     }
 
-    private func highlightedIndex() -> Int {
-        guard let selected = candidatesWindow.selectedCandidateString()?.string else {
-            return 0
-        }
-        return composer.candidates.firstIndex(of: selected) ?? 0
-    }
-
     private func refresh(_ client: IMKTextInput) {
         let cursor = NSRange(location: composer.typed.utf16.count, length: 0)
         client.setMarkedText(composer.typed, selectionRange: cursor, replacementRange: noReplacement)
         if composer.candidates.isEmpty {
-            candidatesWindow.hide()
+            candidatePanel.hide()
             return
         }
-        candidatesWindow.setSelectionKeys(KeyCode.numbers)
-        candidatesWindow.update()
-        candidatesWindow.show(kIMKLocateCandidatesBelowHint)
+        candidatePanel.onPick = { [weak self] index in
+            self?.pick(index, into: client)
+        }
+        candidatePanel.show(composer.candidates, highlighted: highlighted, below: cursorRect(in: client))
+    }
+
+    private func pick(_ index: Int, into client: IMKTextInput) {
+        insert(composer.pick(index), into: client)
+    }
+
+    private func cursorRect(in client: IMKTextInput) -> NSRect {
+        var rect = NSRect.zero
+        client.attributes(forCharacterIndex: 0, lineHeightRectangle: &rect)
+        return rect
     }
 
     private func insert(_ text: String, into client: IMKTextInput) {
-        candidatesWindow.hide()
+        candidatePanel.hide()
+        highlighted = 0
         if text.isEmpty {
             return
         }

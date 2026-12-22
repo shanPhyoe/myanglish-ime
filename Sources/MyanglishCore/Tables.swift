@@ -25,6 +25,12 @@ let consonants: [Consonant] = [
     Consonant(burmese: "ဝ", spellings: ["w"]),
     Consonant(burmese: "သ", spellings: ["th"]),
     Consonant(burmese: "ဟ", spellings: ["h"]),
+    Consonant(burmese: "ဋ", spellings: ["t"]),
+    Consonant(burmese: "ဌ", spellings: ["ht"]),
+    Consonant(burmese: "ဍ", spellings: ["d"]),
+    Consonant(burmese: "ဎ", spellings: ["d"]),
+    Consonant(burmese: "ဏ", spellings: ["n"]),
+    Consonant(burmese: "ဠ", spellings: ["l"]),
     Consonant(burmese: "အ", spellings: [""]),
 ]
 
@@ -43,7 +49,7 @@ let vowels: [Vowel] = [
     Vowel(tone: .low, burmese: "ူ", spellings: ["uu", "oo"]),
     Vowel(tone: .high, burmese: "ူး", spellings: ["ue", "uu", "oo", "u"]),
     Vowel(tone: .short, burmese: "ေ့", spellings: ["ae", "aye", "ayh"]),
-    Vowel(tone: .low, burmese: "ေ", spellings: ["ay", "ai"]),
+    Vowel(tone: .low, burmese: "ေ", spellings: ["ay", "ai", "e"]),
     Vowel(tone: .high, burmese: "ေး", spellings: ["ay", "ayy"]),
     Vowel(tone: .short, burmese: "ဲ့", spellings: ["ae", "alt"]),
     Vowel(tone: .low, burmese: "ယ်", spellings: ["al", "l"]),
@@ -96,6 +102,7 @@ let vowels: [Vowel] = [
     Vowel(tone: .short, burmese: "ုပ်", spellings: ["ope", "ote", "oke", "ode"]),
     Vowel(tone: .short, burmese: "ောက်", spellings: ["out", "auk"]),
     Vowel(tone: .short, burmese: "ိုက်", spellings: ["ite", "ike"]),
+    Vowel(tone: .low, burmese: "ဏ်", spellings: ["an"]),
 ]
 
 let medials: [Medial] = [
@@ -122,4 +129,11 @@ let specialClusters: [Consonant] = [
     Consonant(burmese: "ငှ", spellings: ["hng", "ngh"]),
     Consonant(burmese: "ညှ", spellings: ["hny", "nyh"]),
     Consonant(burmese: "ဝှ", spellings: ["hw", "wh"]),
+]
+
+let wordShortcuts: [String: [String]] = [
+    "car": ["ကား"],
+    "count": ["ကောင့်"],
+    "kg": ["ကောင်", "ကောင်း"],
+    "myi": ["မည်"],
 ]

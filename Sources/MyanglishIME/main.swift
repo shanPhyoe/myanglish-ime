@@ -6,7 +6,7 @@ let connectionName = Bundle.main.infoDictionary?["InputMethodConnectionName"] as
 
 let server = IMKServer(name: connectionName, bundleIdentifier: Bundle.main.bundleIdentifier)
 
-let candidatesWindow: IMKCandidates = IMKCandidates(server: server, panelType: kIMKSingleColumnScrollingCandidatePanel)
+let candidatePanel = CandidatePanel()
 
 _ = phraseCandidates(for: "ka")
 
