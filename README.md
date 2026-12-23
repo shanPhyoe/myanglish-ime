@@ -6,14 +6,32 @@ A macOS keyboard (input method) for Burmese. Type in Myanglish (Burmese written 
 mingalarbar  →  မင်္ဂလာပါ
 ```
 
-> Status: early learning project. Not usable yet.
+> Status: usable for everyday typing. Built as a learning project, one lesson per PR.
 
-## Goals
+## Features
 
 - Type Burmese phonetically, the way people already type on chat apps
-- Output Unicode Burmese only (no Zawgyi)
-- Show a candidate list when one sound has several spellings
-- Learn from the words the user picks
+- Unicode Burmese only (no Zawgyi)
+- Numbered candidate list under the cursor, ranked by a 31,000-word dictionary
+- Kinzi and stacked letters from plain spelling: `thammata` → သမ္မတ
+- Remembers the words you pick and shows them first next time
+- Burmese numbers: `2026` → ၂၀၂၆
+
+## Keys
+
+| Key | What it does |
+|---|---|
+| letters | build the word (shown underlined) |
+| space or Enter | type the highlighted candidate |
+| 1–9 | type that candidate (when the list is showing) |
+| ↑ / ↓ | move the highlight |
+| Shift+Enter | type the letters or digits as typed (English) |
+| Delete | remove the last letter |
+| Esc | cancel |
+
+Digits with no list showing become Burmese numbers on space or Enter.
+
+Spelling rules are in [docs/romanization.md](docs/romanization.md).
 
 ## Roadmap
 
@@ -29,6 +47,8 @@ mingalarbar  →  မင်္ဂလာပါ
 | 7 | `07-dictionary` | Ranked word dictionary |
 | 8 | `08-user-learning` | Remembers what the user picks |
 
+All lessons are done.
+
 ## Install
 
 ```sh
@@ -36,6 +56,15 @@ mingalarbar  →  မင်္ဂလာပါ
 ```
 
 Then: System Settings → Keyboard → Input Sources → Edit → **+** → Burmese → **Myanglish**.
+
+Run the script again after pulling changes. Your learned picks are kept in `~/Library/Application Support/Myanglish/learned.json`.
+
+## Develop
+
+```sh
+swift test                       # run the tests
+swift run myanglish mingalarbar  # try a word in the terminal
+```
 
 ## Word list
 
