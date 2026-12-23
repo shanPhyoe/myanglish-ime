@@ -21,8 +21,8 @@ The source of truth is `Sources/MyanglishCore/Tables.swift`. These tables mirror
 |---|---|---|---|
 | a | က `ka`, ကာ့ `ka` | ကာ `kr`, `kar`, `ker` | ကား `kr`, `kar`, `karr`, `ker` |
 | i | ကိ `ki` | ကီ `ki`, `ke`, `kee` | ကီး `kee`, `keee` |
-| u | ကု `ku`, ကူ့ `kau` | ကူ `kuu`, `koo` | ကူး `kue`, `kuu`, `koo`, `ku` |
-| ay | ကေ့ `kae`, `kaye`, `kayh`, `kay` | ကေ `kay`, `kai`, `ke` | ကေး `kay`, `kayy` |
+| u | ကု `ku`, ကူ့ `kau` | ကူ `kuu`, `koo`, `ku` | ကူး `kue`, `kuu`, `koo`, `ku` |
+| ay | ကေ့ `kae`, `kaye`, `kayh`, `kay` | ကေ `kay`, `kai`, `ke` | ကေး `kay`, `kayy`, `kaye` |
 | eh | ကဲ့ `kae`, `kalt` | ကယ် `kal`, `kl`, `kel` | ကဲ `kal`, `kl`, `kel` |
 | aw | ကော့ `kot`, `kort`, `kawh`, `kawt` | ကော် `kaw`, `kor` | ကော `kaw`, `kaww`, `kall` |
 | o | ကို့ `koh` | ကို `ko` | ကိုး `koe` |
@@ -61,7 +61,7 @@ These Burmese spellings sound like a row above and show up as extra candidates.
 | it | ကစ် | `kit`, `kis`, `kid` |
 | et | ကက် | `ket`, `kat`, `kt` |
 | ate | ကိတ်, ကိပ် | `kate`, `keik`, `kake`, `kade`, `kape` |
-| oke | ကုတ်, ကုပ် | `kote`, `koke`, `kode`, `kope`, `koat` |
+| oke | ကုတ်, ကုပ် (ကုက် rare, last) | `kote`, `koke`, `kode`, `kope`, `koat` |
 | ut | ကွတ် | `kut` (ကျွတ် `kyut`) |
 | out | ကောက် | `kout`, `kauk` |
 | ike | ကိုက် | `kite`, `kike` |
@@ -140,7 +140,7 @@ Whole words typed as English or loan words. These are not syllable rules.
 | `ywe`, `ywae` | ၍ | and / so (formal) |
 | `thadingyut` | သီတင်းကျွတ် | month name |
 | `u`, `oo` | ဦး | U (Mr.), head |
-| `ei` | ဤ | this (formal) |
+| `ei` | ဤ, အိ, ၏ | this (formal); the i sound on its own; 's (formal) |
 | `aw` | ဪ | oh! |
 | `ay` | ဧ | as in ဧပြီ |
 | `tone` | သုံး | three (also `thone`) |

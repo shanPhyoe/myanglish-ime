@@ -18,11 +18,22 @@ public func phraseCandidates(for input: String) -> [String] {
     if input.isEmpty {
         return []
     }
-    var phrases: [Phrase] = []
-    for split in segment(input) {
-        phrases += rankedPhrases(for: split)
+    var oneSyllable: [Phrase] = []
+    var split: [Phrase] = []
+    for pieces in segment(input) {
+        if pieces.count == 1 {
+            oneSyllable += rankedPhrases(for: pieces)
+        } else {
+            split += rankedPhrases(for: pieces)
+        }
     }
-    return best(phrases, keep: maxCandidates).map { phrase in
+    let first = best(oneSyllable, keep: maxCandidates)
+    let rest = best(split, keep: maxCandidates).filter { phrase in
+        !first.contains { chosen in
+            chosen.text == phrase.text
+        }
+    }
+    return (first + rest).prefix(maxCandidates).map { phrase in
         phrase.text
     }
 }

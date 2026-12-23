@@ -46,11 +46,11 @@ let vowels: [Vowel] = [
     Vowel(tone: .low, burmese: "ည်", spellings: ["i", "e", "ee"]),
     Vowel(tone: .high, burmese: "ည်း", spellings: ["ee", "eee"]),
     Vowel(tone: .short, burmese: "ု", spellings: ["u"]),
-    Vowel(tone: .low, burmese: "ူ", spellings: ["uu", "oo"]),
+    Vowel(tone: .low, burmese: "ူ", spellings: ["uu", "oo", "u"]),
     Vowel(tone: .high, burmese: "ူး", spellings: ["ue", "uu", "oo", "u"]),
     Vowel(tone: .short, burmese: "ူ့", spellings: ["au"]),
     Vowel(tone: .low, burmese: "ေ", spellings: ["ay", "ai", "e"]),
-    Vowel(tone: .high, burmese: "ေး", spellings: ["ay", "ayy"]),
+    Vowel(tone: .high, burmese: "ေး", spellings: ["ay", "ayy", "aye"]),
     Vowel(tone: .short, burmese: "ေ့", spellings: ["ae", "aye", "ayh", "ay"]),
     Vowel(tone: .short, burmese: "ဲ့", spellings: ["ae", "alt"]),
     Vowel(tone: .low, burmese: "ယ်", spellings: ["al", "l", "el"]),
@@ -109,6 +109,7 @@ let vowels: [Vowel] = [
     Vowel(tone: .short, burmese: "ောက်", spellings: ["out", "auk"]),
     Vowel(tone: .short, burmese: "ိုက်", spellings: ["ite", "ike"]),
     Vowel(tone: .low, burmese: "ဏ်", spellings: ["an"]),
+    Vowel(tone: .short, burmese: "ုက်", spellings: ["oke", "ote", "oat"]),
 ]
 
 let medials: [Medial] = [
@@ -151,7 +152,7 @@ let wordShortcuts: [String: [String]] = [
     "thadingyut": ["သီတင်းကျွတ်"],
     "u": ["ဦး"],
     "oo": ["ဦး"],
-    "ei": ["ဤ"],
+    "ei": ["ဤ", "အိ", "၏"],
     "aw": ["ဪ"],
     "ay": ["ဧ"],
     "tone": ["သုံး"],
