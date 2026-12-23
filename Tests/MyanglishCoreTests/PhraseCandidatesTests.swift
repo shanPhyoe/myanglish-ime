@@ -18,6 +18,25 @@ import Testing
     ("dandaryi", "ဒဏ္ဍာရီ"),
     ("shwe", "ရွှေ"),
     ("thau", "သူ့"),
+    ("wel", "ဝယ်"),
+    ("kyway", "ကျွေး"),
+    ("kyaway", "ကျွေး"),
+    ("htwt", "ထွက်"),
+    ("phayar", "ဘုရား"),
+    ("hnite", "၌"),
+    ("nite", "၌"),
+    ("ywe", "၍"),
+    ("ywae", "၍"),
+    ("loat", "လုပ်"),
+    ("kyut", "ကျွတ်"),
+    ("thadingyut", "သီတင်းကျွတ်"),
+    ("u", "ဦး"),
+    ("oo", "ဦး"),
+    ("ei", "ဤ"),
+    ("ser", "စား"),
+    ("ahluu", "အလှူ"),
+    ("thone", "သုံး"),
+    ("tone", "သုံး"),
 ])
 func dictionaryPicksRealWord(typed: String, expected: String) {
     #expect(phraseCandidates(for: typed).first == expected)
@@ -85,4 +104,23 @@ func dictionaryPicksRealWord(typed: String, expected: String) {
     let results = phraseCandidates(for: "au")
     #expect(results.contains("အု"))
     #expect(results.contains("ဥ"))
+}
+
+@Test func rareStandaloneVowelsAreCandidates() {
+    #expect(phraseCandidates(for: "aw").contains("ဪ"))
+    #expect(phraseCandidates(for: "ay").contains("ဧ"))
+}
+
+@Test func standaloneVowelIsNotFirstMidWord() {
+    #expect(phraseCandidates(for: "ahlu").first?.contains("ဦး") == false)
+}
+
+@Test(arguments: ["nae", "nay", "nayh"])
+func nayCandidatesIncludeDay(typed: String) {
+    #expect(phraseCandidates(for: typed).contains("နေ့"))
+}
+
+@Test(arguments: ["lal", "lel"])
+func ehSoundGivesNyaFinal(typed: String) {
+    #expect(phraseCandidates(for: typed).contains("လည်"))
 }

@@ -6,6 +6,7 @@ let maxWordSyllables = 4
 let beamWidth = 20
 let soundChangeScore = log(0.3)
 let midVowelScore = log(0.01)
+let midStandaloneVowelScore = log(0.000001)
 let soundChanges = [("b", "p"), ("d", "t"), ("g", "k"), ("z", "s")]
 
 struct Phrase {
@@ -69,7 +70,7 @@ func words(in pieces: [String], from start: Int) -> [(end: Int, word: Phrase)] {
         }
     }
     for option in options(for: pieces[start], allowSoundChange: false) where wordList.lookup(option.text) == nil {
-        let penalty = start > 0 && option.text.hasPrefix("အ") ? midVowelScore : 0
+        let penalty = start > 0 ? midWordScore(option.text) : 0
         results.append((start + 1, Phrase(text: option.text, score: wordList.unknownScore + penalty)))
     }
     return results
@@ -77,7 +78,7 @@ func words(in pieces: [String], from start: Int) -> [(end: Int, word: Phrase)] {
 
 func options(for piece: String, allowSoundChange: Bool) -> [Phrase] {
     var results = candidates(for: piece).map { syllable in
-        Phrase(text: syllable, score: allowSoundChange && syllable.hasPrefix("အ") ? midVowelScore : 0)
+        Phrase(text: syllable, score: allowSoundChange ? midWordScore(syllable) : 0)
     }
     if !allowSoundChange {
         return results
@@ -108,4 +109,17 @@ func best(_ phrases: [Phrase], keep limit: Int) -> [Phrase] {
         }
     }
     return results
+}
+
+func midWordScore(_ syllable: String) -> Double {
+    guard let first = syllable.unicodeScalars.first?.value else {
+        return 0
+    }
+    if first == 0x1021 {
+        return midVowelScore
+    }
+    if (0x1023...0x102A).contains(first) {
+        return midStandaloneVowelScore
+    }
+    return 0
 }

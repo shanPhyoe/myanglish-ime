@@ -14,6 +14,8 @@ let memoryFile = FileManager.default.urls(for: .applicationSupportDirectory, in:
 
 let userMemory = UserMemory(fileURL: memoryFile)
 
+ProcessInfo.processInfo.disableAutomaticTermination("Input methods must stay running")
+
 _ = phraseCandidates(for: "ka")
 
 NSApplication.shared.run()
