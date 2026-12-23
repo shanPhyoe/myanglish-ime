@@ -17,6 +17,7 @@ import Testing
     ("car", "ကား"),
     ("dandaryi", "ဒဏ္ဍာရီ"),
     ("shwe", "ရွှေ"),
+    ("thau", "သူ့"),
 ])
 func dictionaryPicksRealWord(typed: String, expected: String) {
     #expect(phraseCandidates(for: typed).first == expected)

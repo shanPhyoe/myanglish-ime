@@ -48,6 +48,7 @@ let vowels: [Vowel] = [
     Vowel(tone: .short, burmese: "ု", spellings: ["u"]),
     Vowel(tone: .low, burmese: "ူ", spellings: ["uu", "oo"]),
     Vowel(tone: .high, burmese: "ူး", spellings: ["ue", "uu", "oo", "u"]),
+    Vowel(tone: .short, burmese: "ူ့", spellings: ["au"]),
     Vowel(tone: .short, burmese: "ေ့", spellings: ["ae", "aye", "ayh"]),
     Vowel(tone: .low, burmese: "ေ", spellings: ["ay", "ai", "e"]),
     Vowel(tone: .high, burmese: "ေး", spellings: ["ay", "ayy"]),

@@ -1,13 +1,16 @@
 public struct Composer {
     public private(set) var typed = "" {
         didSet {
-            candidates = phraseCandidates(for: typed)
+            candidates = memory.rank(phraseCandidates(for: typed), for: typed)
         }
     }
 
     public private(set) var candidates: [String] = []
 
-    public init() {
+    private let memory: UserMemory
+
+    public init(memory: UserMemory = UserMemory()) {
+        self.memory = memory
     }
 
     public var isEmpty: Bool {
@@ -29,7 +32,13 @@ public struct Composer {
     }
 
     public mutating func pick(_ index: Int) -> String {
-        let result = index < candidates.count ? candidates[index] : burmeseNumber(typed)
+        let result: String
+        if index < candidates.count {
+            result = candidates[index]
+            memory.record(typed: typed, picked: result)
+        } else {
+            result = burmeseNumber(typed)
+        }
         typed = ""
         return result
     }
