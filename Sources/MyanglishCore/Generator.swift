@@ -7,8 +7,11 @@ let tallAConsonants: Set<String> = ["ခ", "ဂ", "င", "ဒ", "ပ", "ဝ"]
 func buildTable() -> [String: [String]] {
     var table: [String: [String]] = [:]
 
-    for consonant in consonants + medialConsonants() + specialClusters + wasweHatoeClusters() {
+    for consonant in consonants + medialConsonants() + specialClusters + wasweHatoeClusters() + yapinWaswayClusters() {
         for vowel in vowels {
+            if vowel.burmese.unicodeScalars.first == "ွ" && !canTakeWasway(consonant) {
+                continue
+            }
             var vowelMark = vowel.burmese
             if tallAConsonants.contains(consonant.burmese) {
                 vowelMark = vowelMark.replacingOccurrences(of: "ာ", with: "ါ", options: .literal)
@@ -66,4 +69,32 @@ func wasweHatoeClusters() -> [Consonant] {
         ))
     }
     return result
+}
+
+func yapinWaswayClusters() -> [Consonant] {
+    var result: [Consonant] = []
+    for cluster in medialConsonants() + specialClusters {
+        let marks = cluster.burmese.unicodeScalars
+        if !(marks.contains("ျ") || marks.contains("ြ")) || marks.contains("ှ") || marks.contains("ွ") {
+            continue
+        }
+        var spellings: [String] = []
+        for spelling in cluster.spellings {
+            spellings.append(spelling + "w")
+            spellings.append(spelling + "aw")
+        }
+        result.append(Consonant(burmese: cluster.burmese + "ွ", spellings: spellings))
+    }
+    return result
+}
+
+func canTakeWasway(_ consonant: Consonant) -> Bool {
+    let marks = consonant.burmese.unicodeScalars
+    guard let base = marks.first, !marks.contains("ွ"), !marks.contains("ှ") else {
+        return false
+    }
+    let wasway = medials.first { medial in
+        medial.burmese == "ွ"
+    }
+    return wasway?.consonants.contains(String(base)) ?? false
 }

@@ -19,11 +19,11 @@ The source of truth is `Sources/MyanglishCore/Tables.swift`. These tables mirror
 
 | Sound | Short | Low | High |
 |---|---|---|---|
-| a | က `ka`, ကာ့ `ka` | ကာ `kr`, `kar` | ကား `kr`, `kar`, `karr` |
+| a | က `ka`, ကာ့ `ka` | ကာ `kr`, `kar`, `ker` | ကား `kr`, `kar`, `karr`, `ker` |
 | i | ကိ `ki` | ကီ `ki`, `ke`, `kee` | ကီး `kee`, `keee` |
 | u | ကု `ku`, ကူ့ `kau` | ကူ `kuu`, `koo` | ကူး `kue`, `kuu`, `koo`, `ku` |
-| ay | ကေ့ `kae`, `kaye`, `kayh` | ကေ `kay`, `kai`, `ke` | ကေး `kay`, `kayy` |
-| eh | ကဲ့ `kae`, `kalt` | ကယ် `kal`, `kl` | ကဲ `kal`, `kl` |
+| ay | ကေ့ `kae`, `kaye`, `kayh`, `kay` | ကေ `kay`, `kai`, `ke` | ကေး `kay`, `kayy` |
+| eh | ကဲ့ `kae`, `kalt` | ကယ် `kal`, `kl`, `kel` | ကဲ `kal`, `kl`, `kel` |
 | aw | ကော့ `kot`, `kort`, `kawh`, `kawt` | ကော် `kaw`, `kor` | ကော `kaw`, `kaww`, `kall` |
 | o | ကို့ `koh` | ကို `ko` | ကိုး `koe` |
 
@@ -44,11 +44,12 @@ These Burmese spellings sound like a row above and show up as extra candidates.
 
 | Sound | Short | Low | High |
 |---|---|---|---|
-| i (ည်) | ကည့် `ki` | ကည် `ki`, `ke`, `kee` | ကည်း `kee`, `keee` |
+| i (ည်) | ကည့် `ki` | ကည် `ki`, `ke`, `kee`, `kal`, `kel` (eh sound, as in လည်) | ကည်း `kee`, `keee` |
 | an (မ်) | ကမ့် `kamt`, `kant`, `kanh` | ကမ် `kam`, `kan` | ကမ်း `kamm`, `kam`, `kann`, `kan` |
 | an (ံ) | ကံ့ `kant`, `kanh` | ကံ `kan` | — |
 | ein (ိမ်) | ကိမ့် `kaint`, `keinh`, `keint` | ကိမ် `kein`, `kain`, `keain` | ကိမ်း `kame` |
 | on (ုမ်) | ကုမ့် `kont`, `koont`, `konh` | ကုမ် `kome`, `kone` | ကုမ်း `kome`, `kone` |
+| on (ုံ) | ကုံ့ `kont`, `koont`, `konh` | ကုံ `kone`, `kome` | ကုံး `kone`, `kome` |
 | on (ွန်) | — | ကွန် `kon` | — |
 
 ## Stop endings (one tone only, shown with က)
@@ -58,9 +59,10 @@ These Burmese spellings sound like a row above and show up as extra candidates.
 | at | ကတ် | `kat`, `ket`, `kap` |
 | at (ပ်) | ကပ် | `kap`, `kat`, `ket` |
 | it | ကစ် | `kit`, `kis`, `kid` |
-| et | ကက် | `ket`, `kat` |
+| et | ကက် | `ket`, `kat`, `kt` |
 | ate | ကိတ်, ကိပ် | `kate`, `keik`, `kake`, `kade`, `kape` |
-| oke | ကုတ်, ကုပ် | `kote`, `koke`, `kode`, `kope` |
+| oke | ကုတ်, ကုပ် | `kote`, `koke`, `kode`, `kope`, `koat` |
+| ut | ကွတ် | `kut` (ကျွတ် `kyut`) |
 | out | ကောက် | `kout`, `kauk` |
 | ike | ကိုက် | `kite`, `kike` |
 
@@ -110,6 +112,8 @@ Every vowel rule above works with every consonant: `k` + `arr` = ကား, `l` 
 | ျ / ြ | ပျ, ပြ · မျ, မြ | `py` · `my` |
 | ွ | ကွ, သွ | `kw` · `thw` |
 | ှ | မှ · နှ · လှ | `hm`, `mh` · `hn`, `nh` · `hl`, `lh` |
+| ျ / ြ + ွ | ကျွ, ကြွ · ချွ | `kyw`, `kyaw` · `chw`, `chaw` |
+| ွ + ှ | လွှ · မွှ · ရွှ | `hlw`, `lhw` · `hmw`, `mhw` · `shw` |
 
 ### Combinations that change sound
 
@@ -131,3 +135,12 @@ Whole words typed as English or loan words. These are not syllable rules.
 | `kg` | ကောင်, ကောင်း | chat shorthand |
 | `myi` | မည် | spoken form of မည် |
 | `au` | အု, ဥ | the u sound on its own |
+| `phayar` | ဘုရား | spoken form (ဘု said "pha") |
+| `hnite`, `nite` | ၌ | at / in (formal) |
+| `ywe`, `ywae` | ၍ | and / so (formal) |
+| `thadingyut` | သီတင်းကျွတ် | month name |
+| `u`, `oo` | ဦး | U (Mr.), head |
+| `ei` | ဤ | this (formal) |
+| `aw` | ဪ | oh! |
+| `ay` | ဧ | as in ဧပြီ |
+| `tone` | သုံး | three (also `thone`) |
