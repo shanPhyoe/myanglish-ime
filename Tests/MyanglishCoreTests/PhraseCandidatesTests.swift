@@ -32,11 +32,13 @@ import Testing
     ("thadingyut", "သီတင်းကျွတ်"),
     ("u", "ဦး"),
     ("oo", "ဦး"),
-    ("ei", "ဤ"),
     ("ser", "စား"),
     ("ahluu", "အလှူ"),
     ("thone", "သုံး"),
     ("tone", "သုံး"),
+    ("thu", "သူ"),
+    ("aye", "အေး"),
+    ("dokekha", "ဒုက္ခ"),
 ])
 func dictionaryPicksRealWord(typed: String, expected: String) {
     #expect(phraseCandidates(for: typed).first == expected)
@@ -123,4 +125,15 @@ func nayCandidatesIncludeDay(typed: String) {
 @Test(arguments: ["lal", "lel"])
 func ehSoundGivesNyaFinal(typed: String) {
     #expect(phraseCandidates(for: typed).contains("လည်"))
+}
+
+@Test func eiListsBothIs() {
+    let results = phraseCandidates(for: "ei")
+    #expect(results.contains("ဤ"))
+    #expect(results.contains("အိ"))
+    #expect(results.contains("၏"))
+}
+
+@Test func oneSyllableComesBeforeSplits() {
+    #expect(Array(phraseCandidates(for: "aye").prefix(2)) == ["အေး", "အေ့"])
 }

@@ -72,8 +72,7 @@ class MyanglishInputController: IMKInputController {
             refresh(client)
             return true
         case KeyCode.escape:
-            composer.cancel()
-            refresh(client)
+            insert(composer.commitAsTyped(), into: client)
             return true
         case KeyCode.delete:
             composer.deleteBackward()

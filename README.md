@@ -27,7 +27,7 @@ mingalarbar  →  မင်္ဂလာပါ
 | ↑ / ↓ | move the highlight |
 | Shift+Enter | type the letters or digits as typed (English) |
 | Delete | remove the last letter |
-| Esc | cancel |
+| Esc | close the list and type the letters as typed (English) |
 
 Digits with no list showing become Burmese numbers on space or Enter.
 
