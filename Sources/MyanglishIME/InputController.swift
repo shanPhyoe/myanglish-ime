@@ -16,7 +16,7 @@ let noReplacement = NSRange(location: NSNotFound, length: 0)
 
 @objc(MyanglishInputController)
 class MyanglishInputController: IMKInputController {
-    private var composer = Composer()
+    private var composer = Composer(memory: userMemory)
     private var highlighted = 0
 
     override func handle(_ event: NSEvent!, client sender: Any!) -> Bool {

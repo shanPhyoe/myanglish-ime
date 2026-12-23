@@ -21,7 +21,7 @@ The source of truth is `Sources/MyanglishCore/Tables.swift`. These tables mirror
 |---|---|---|---|
 | a | က `ka`, ကာ့ `ka` | ကာ `kr`, `kar` | ကား `kr`, `kar`, `karr` |
 | i | ကိ `ki` | ကီ `ki`, `ke`, `kee` | ကီး `kee`, `keee` |
-| u | ကု `ku` | ကူ `kuu`, `koo` | ကူး `kue`, `kuu`, `koo`, `ku` |
+| u | ကု `ku`, ကူ့ `kau` | ကူ `kuu`, `koo` | ကူး `kue`, `kuu`, `koo`, `ku` |
 | ay | ကေ့ `kae`, `kaye`, `kayh` | ကေ `kay`, `kai`, `ke` | ကေး `kay`, `kayy` |
 | eh | ကဲ့ `kae`, `kalt` | ကယ် `kal`, `kl` | ကဲ `kal`, `kl` |
 | aw | ကော့ `kot`, `kort`, `kawh`, `kawt` | ကော် `kaw`, `kor` | ကော `kaw`, `kaww`, `kall` |
@@ -130,3 +130,4 @@ Whole words typed as English or loan words. These are not syllable rules.
 | `count` | ကောင့် | (sounds like English "count") |
 | `kg` | ကောင်, ကောင်း | chat shorthand |
 | `myi` | မည် | spoken form of မည် |
+| `au` | အု, ဥ | the u sound on its own |

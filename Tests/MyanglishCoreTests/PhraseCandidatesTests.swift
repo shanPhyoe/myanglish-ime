@@ -17,6 +17,7 @@ import Testing
     ("car", "ကား"),
     ("dandaryi", "ဒဏ္ဍာရီ"),
     ("shwe", "ရွှေ"),
+    ("thau", "သူ့"),
 ])
 func dictionaryPicksRealWord(typed: String, expected: String) {
     #expect(phraseCandidates(for: typed).first == expected)
@@ -78,4 +79,10 @@ func dictionaryPicksRealWord(typed: String, expected: String) {
         composer.type(letter)
     }
     #expect(composer.pick(0) == "xyz")
+}
+
+@Test func auListsBothUs() {
+    let results = phraseCandidates(for: "au")
+    #expect(results.contains("အု"))
+    #expect(results.contains("ဥ"))
 }
