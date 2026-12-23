@@ -137,4 +137,5 @@ let wordShortcuts: [String: [String]] = [
     "count": ["ကောင့်"],
     "kg": ["ကောင်", "ကောင်း"],
     "myi": ["မည်"],
+    "au": ["အု", "ဥ"],
 ]

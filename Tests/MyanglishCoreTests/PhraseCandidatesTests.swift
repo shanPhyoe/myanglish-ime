@@ -80,3 +80,9 @@ func dictionaryPicksRealWord(typed: String, expected: String) {
     }
     #expect(composer.pick(0) == "xyz")
 }
+
+@Test func auListsBothUs() {
+    let results = phraseCandidates(for: "au")
+    #expect(results.contains("အု"))
+    #expect(results.contains("ဥ"))
+}

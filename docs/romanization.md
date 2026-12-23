@@ -130,3 +130,4 @@ Whole words typed as English or loan words. These are not syllable rules.
 | `count` | ကောင့် | (sounds like English "count") |
 | `kg` | ကောင်, ကောင်း | chat shorthand |
 | `myi` | မည် | spoken form of မည် |
+| `au` | အု, ဥ | the u sound on its own |
