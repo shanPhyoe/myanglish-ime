@@ -33,22 +33,6 @@ Digits with no list showing become Burmese numbers on space or Enter.
 
 Spelling rules are in [docs/romanization.md](docs/romanization.md).
 
-## Roadmap
-
-| # | Branch | Result |
-|---|---|---|
-| 0 | `main` (first commit) | Repo, README, license |
-| 1 | `01-swift-basics` | Command-line tool + tests: `karr` → `ကား` |
-| 2 | `02-syllable-rules` | Spec as Swift data; generator builds 1,700+ spellings with candidates |
-| 3 | `03-segmenter` | Split `kyayzutinbartal` into syllables; convert whole phrases |
-| 4 | `04-input-method-shell` | Empty keyboard that shows up in macOS |
-| 5 | `05-wire-engine` | Typing + space gives Burmese |
-| 6 | `06-candidates` | Candidate window, keys 1–9 to pick |
-| 7 | `07-dictionary` | Ranked word dictionary |
-| 8 | `08-user-learning` | Remembers what the user picks |
-
-All lessons are done.
-
 ## Install
 
 ```sh
