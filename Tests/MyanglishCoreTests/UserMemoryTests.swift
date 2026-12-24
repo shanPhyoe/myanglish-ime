@@ -51,3 +51,12 @@ import Testing
     #expect(reopened.timesPicked("c", for: "x") == 1)
     try? FileManager.default.removeItem(at: file.deletingLastPathComponent())
 }
+
+@Test func latestPickBecomesFirst() {
+    let memory = UserMemory()
+    for _ in 1...4 {
+        memory.record(typed: "x", picked: "a")
+    }
+    memory.record(typed: "x", picked: "b")
+    #expect(memory.rank(["a", "b"], for: "x") == ["b", "a"])
+}

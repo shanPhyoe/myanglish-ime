@@ -36,6 +36,7 @@ import Testing
     ("ahluu", "အလှူ"),
     ("thone", "သုံး"),
     ("tone", "သုံး"),
+    ("thamada", "သမ္မတ"),
     ("thu", "သူ"),
     ("aye", "အေး"),
     ("dokekha", "ဒုက္ခ"),
@@ -179,5 +180,26 @@ func zincSpellings(typed: String) {
 
 @Test(arguments: [("nyin", "ညဉ်"), ("nyint", "ညဉ့်")])
 func nyaFinalEndings(typed: String, expected: String) {
+    #expect(phraseCandidates(for: typed).contains(expected))
+}
+
+@Test func spokenFormDropsSilentStackedLetter() {
+    #expect(spokenForm("သမ္မတ") == "သမတ")
+    #expect(spokenForm("ဒုက္ခ") == "ဒုခ")
+    #expect(spokenForm("ပါ") == nil)
+}
+
+@Test(arguments: [
+    ("bo", "ဗိုလ်"),
+    ("sinsar", "စဉ်းစား"),
+    ("mae", "မယ့်"),
+    ("dat", "ဓာတ်"),
+    ("khit", "ခေတ်"),
+    ("gone", "ဂုဏ်"),
+    ("yin", "ယာဉ်"),
+    ("pote", "ပုဒ်"),
+    ("nyan", "ဉာဏ်"),
+])
+func rareEndings(typed: String, expected: String) {
     #expect(phraseCandidates(for: typed).contains(expected))
 }

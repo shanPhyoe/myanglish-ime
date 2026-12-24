@@ -8,6 +8,7 @@ let soundChangeScore = log(0.3)
 let midVowelScore = log(0.01)
 let midStandaloneVowelScore = log(0.000001)
 let ehSoundNyaScore = log(0.1)
+let spokenFormScore = log(0.3)
 let soundChanges = [("b", "p"), ("d", "t"), ("g", "k"), ("z", "s")]
 
 struct Phrase {
@@ -73,6 +74,9 @@ func words(in pieces: [String], from start: Int) -> [(end: Int, word: Phrase)] {
                 }
                 if let found = wordList.lookup(text) {
                     results.append((index + 1, Phrase(text: found.word, score: found.score + partial.score + option.score)))
+                }
+                if index > start, let found = wordList.lookupSpoken(text) {
+                    results.append((index + 1, Phrase(text: found.word, score: found.score + spokenFormScore + partial.score + option.score)))
                 }
             }
         }

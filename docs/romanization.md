@@ -44,6 +44,26 @@ After a ျ/ြ cluster, `o` also means ိုး: `myo` → မြို, မ�
 | aung | ကောင့် `kount`, `kaunt`, `kaungh` | ကောင် `kaung`, `kong` | ကောင်း `kaungg`, `kaung`, `kong` |
 | ine | ကိုင့် `kaingh` | ကိုင် `kaing`, `kine`, `kai`, `ki` | ကိုင်း `kine`, `kaing`, `kai`, `kaingg` |
 
+## Rare endings (listed last)
+
+These come after the common endings, so they only come first when the dictionary knows the word.
+
+| Ending | Example | Spellings |
+|---|---|---|
+| ဉ်း | စဉ်းစား | `in` |
+| ယ့် | မယ့် | `ae`, `alt` |
+| ိုလ် | ဗိုလ် | `o`, `ol` |
+| ာတ် | ဓာတ် | `at` |
+| ေတ် | ခေတ် | `it` |
+| ုဏ် | ဂုဏ် | `one` |
+| ာဉ် | ယာဉ် | `in` |
+| ာန်, ာန်း | တိရစ္ဆာန် | `an` |
+| ာယ် | အန္တရာယ် | `al`, `l` |
+| ုဒ် | ပုဒ်မ | `ote`, `oke` |
+| ာဏ် | ဉာဏ် | `an` |
+
+English loan words (number, card, league) are not here yet.
+
 ## Same sound, different spelling
 
 These Burmese spellings sound like a row above and show up as extra candidates.
@@ -107,7 +127,7 @@ Every vowel rule above works with every consonant: `k` + `arr` = ကား, `l` 
 | others | ယ `y` · ရ `y`, `r` · လ `l` · ဝ `w` · သ `th` · ဟ `h` |
 | vowel carrier | အ has no letter: `ar` = အာ, `ein` = အိမ် |
 
-**Rare letters** (mostly Pali loan words) share a spelling with their common twin: ဋ `t` · ဌ `ht` · ဍ ဎ `d` · ဏ `n` · ဠ `l`. ဏ် is also an `an` ending, after န်, မ်, ံ. They come after the common letter, so they are only first when the dictionary knows the word (`dandaryi` → ဒဏ္ဍာရီ).
+**Rare letters** (mostly Pali loan words) share a spelling with their common twin: ဋ `t` · ဌ `ht` · ဍ ဎ `d` · ဏ `n` · ဠ `l` · ဉ `ny`. ဏ် is also an `an` ending, after န်, မ်, ံ. They come after the common letter, so they are only first when the dictionary knows the word (`dandaryi` → ဒဏ္ဍာရီ).
 
 **Shared spellings** (show candidates): `s` = စ/ဆ, `g` = ဂ/ဃ, `z` = ဇ/ဈ, `d` = ဒ/ဓ, `b` = ဗ/ဘ, `y` = ယ/ရ.
 
