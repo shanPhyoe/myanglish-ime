@@ -25,7 +25,7 @@ class MyanglishInputController: IMKInputController {
         }
 
         if !event.modifierFlags.intersection([.command, .control, .option]).isEmpty {
-            insert(composer.commit(), into: client)
+            insertBurmese(composer.commit(), into: client)
             return false
         }
 
@@ -44,7 +44,7 @@ class MyanglishInputController: IMKInputController {
                 return true
             }
             if digit >= 1 && digit <= composer.candidates.count {
-                insert(composer.pick(digit - 1), into: client)
+                insertBurmese(composer.pick(digit - 1), into: client)
             }
             return true
         }
@@ -61,7 +61,7 @@ class MyanglishInputController: IMKInputController {
 
         switch event.keyCode {
         case KeyCode.space, KeyCode.enter, KeyCode.keypadEnter:
-            insert(composer.pick(highlighted), into: client)
+            insertBurmese(composer.pick(highlighted), into: client)
             return true
         case KeyCode.up:
             highlighted = max(highlighted - 1, 0)
@@ -80,7 +80,7 @@ class MyanglishInputController: IMKInputController {
             refresh(client)
             return true
         default:
-            insert(composer.commit(), into: client)
+            insertBurmese(composer.commit(), into: client)
             return false
         }
     }
@@ -89,7 +89,7 @@ class MyanglishInputController: IMKInputController {
         guard let client = sender as? IMKTextInput, !composer.isEmpty else {
             return
         }
-        insert(composer.commit(), into: client)
+        insertBurmese(composer.commit(), into: client)
     }
 
     private func refresh(_ client: IMKTextInput) {
@@ -106,13 +106,34 @@ class MyanglishInputController: IMKInputController {
     }
 
     private func pick(_ index: Int, into client: IMKTextInput) {
-        insert(composer.pick(index), into: client)
+        insertBurmese(composer.pick(index), into: client)
     }
 
     private func cursorRect(in client: IMKTextInput) -> NSRect {
         var rect = NSRect.zero
         client.attributes(forCharacterIndex: 0, lineHeightRectangle: &rect)
         return rect
+    }
+
+    private func insertBurmese(_ text: String, into client: IMKTextInput) {
+        insert(text, into: client)
+        if !text.isEmpty {
+            fixSpelling(in: client)
+        }
+    }
+
+    private func fixSpelling(in client: IMKTextInput) {
+        let cursor = client.selectedRange().location
+        guard cursor != NSNotFound, cursor > 0 else {
+            return
+        }
+        let lookback = min(cursor, 40)
+        guard let recent = client.attributedSubstring(from: NSRange(location: cursor - lookback, length: lookback))?.string,
+              let correction = autocorrect(recent) else {
+            return
+        }
+        let range = NSRange(location: cursor - correction.replacing, length: correction.replacing)
+        client.insertText(correction.text, replacementRange: range)
     }
 
     private func insert(_ text: String, into client: IMKTextInput) {

@@ -39,6 +39,8 @@ import Testing
     ("thu", "သူ"),
     ("aye", "အေး"),
     ("dokekha", "ဒုက္ခ"),
+    ("twy", "တွေ"),
+    ("gyi", "ကြီး"),
 ])
 func dictionaryPicksRealWord(typed: String, expected: String) {
     #expect(phraseCandidates(for: typed).first == expected)
@@ -136,4 +138,46 @@ func ehSoundGivesNyaFinal(typed: String) {
 
 @Test func oneSyllableComesBeforeSplits() {
     #expect(Array(phraseCandidates(for: "aye").prefix(2)) == ["အေး", "အေ့"])
+}
+
+@Test func yMedialOAlsoMeansHighTone() {
+    let results = phraseCandidates(for: "myo")
+    #expect(results.contains("မျိုး"))
+    #expect(results.contains("မြိုး"))
+    #expect(!phraseCandidates(for: "ko").contains("ကိုး"))
+}
+
+@Test func oListsKoeTail() {
+    #expect(phraseCandidates(for: "ko").contains("ကိုယ်"))
+    #expect(phraseCandidates(for: "koh").contains("ကိုယ့်"))
+}
+
+@Test(arguments: ["lal", "lel", "ll"])
+func ehSoundGivesAlso(typed: String) {
+    #expect(phraseCandidates(for: typed).contains("လည်း"))
+}
+
+@Test(arguments: [("kyunt", "ကျွန့်"), ("kyun", "ကျွန်"), ("kyon", "ကျွန်"), ("kyoon", "ကျွန်း")])
+func waswayNaEndings(typed: String, expected: String) {
+    #expect(phraseCandidates(for: typed).contains(expected))
+}
+
+@Test(arguments: [("kwamt", "ကွမ့်"), ("kwam", "ကွမ်"), ("kwamm", "ကွမ်း"), ("kun", "ကွမ်း")])
+func waswayMaEndings(typed: String, expected: String) {
+    #expect(phraseCandidates(for: typed).contains(expected))
+}
+
+@Test(arguments: [("yunt", "ရွံ့"), ("yun", "ရွံ"), ("yon", "ရွံ")])
+func waswayAnusvaraEndings(typed: String, expected: String) {
+    #expect(phraseCandidates(for: typed).contains(expected))
+}
+
+@Test(arguments: ["tut", "toot", "thoot"])
+func zincSpellings(typed: String) {
+    #expect(phraseCandidates(for: typed).first == "သွပ်")
+}
+
+@Test(arguments: [("nyin", "ညဉ်"), ("nyint", "ညဉ့်")])
+func nyaFinalEndings(typed: String, expected: String) {
+    #expect(phraseCandidates(for: typed).contains(expected))
 }

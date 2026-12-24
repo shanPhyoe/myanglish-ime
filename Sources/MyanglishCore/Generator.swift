@@ -21,6 +21,13 @@ func buildTable() -> [String: [String]] {
                 for v in vowel.spellings {
                     table[c + v, default: []].append(burmese)
                 }
+                if vowel.burmese == "ေ" && consonant.burmese.unicodeScalars.contains("ွ") {
+                    table[c + "y", default: []].append(burmese)
+                }
+                let marks = consonant.burmese.unicodeScalars
+                if vowel.burmese == "ိုး" && (marks.contains("ျ") || marks.contains("ြ")) {
+                    table[c + "o", default: []].append(burmese)
+                }
             }
         }
     }

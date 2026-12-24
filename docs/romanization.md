@@ -26,6 +26,11 @@ The source of truth is `Sources/MyanglishCore/Tables.swift`. These tables mirror
 | eh | ကဲ့ `kae`, `kalt` | ကယ် `kal`, `kl`, `kel` | ကဲ `kal`, `kl`, `kel` |
 | aw | ကော့ `kot`, `kort`, `kawh`, `kawt` | ကော် `kaw`, `kor` | ကော `kaw`, `kaww`, `kall` |
 | o | ကို့ `koh` | ကို `ko` | ကိုး `koe` |
+| o (ိုယ်) | ကိုယ့် `koh` | ကိုယ် `ko` | — |
+
+After a `w` cluster, `y` alone also means ေ: `twy` → တွေ, `lwy` → လွေ.
+
+After a ျ/ြ cluster, `o` also means ိုး: `myo` → မြို, မျိုး, မြိုး. Elsewhere `o` is ို only (`ko` → ကို).
 
 ## Vowels with endings (shown with က)
 
@@ -33,6 +38,7 @@ The source of truth is `Sources/MyanglishCore/Tables.swift`. These tables mirror
 |---|---|---|---|
 | an | ကန့် `kant`, `kanh` | ကန် `kan` | ကန်း `kan`, `ken`, `kann` |
 | in | ကင့် `kint`, `kink`, `kinh` | ကင် `kin` | ကင်း `kin`, `king`, `kinn` |
+| in (ဉ်, rare, last) | ကဉ့် `kint` | ကဉ် `kin` | — |
 | ein | ကိန့် `kaint`, `keint`, `keinh` | ကိန် `kain`, `kein`, `keain` | ကိန်း `keinn`, `kein`, `kain`, `keain`, `ken` |
 | on | ကုန့် `kont`, `koont` | ကုန် `kone`, `kome` | ကုန်း `kone`, `kome` |
 | aung | ကောင့် `kount`, `kaunt`, `kaungh` | ကောင် `kaung`, `kong` | ကောင်း `kaungg`, `kaung`, `kong` |
@@ -44,13 +50,15 @@ These Burmese spellings sound like a row above and show up as extra candidates.
 
 | Sound | Short | Low | High |
 |---|---|---|---|
-| i (ည်) | ကည့် `ki` | ကည် `ki`, `ke`, `kee`, `kal`, `kel` (eh sound, as in လည်) | ကည်း `kee`, `keee` |
+| i (ည်) | ကည့် `ki` | ကည် `ki`, `ke`, `kee`, `kal`, `kel` (eh sound, as in လည်) | ကည်း `kee`, `keee`, `kal`, `kel`, `kl` (eh sound, as in လည်း) |
 | an (မ်) | ကမ့် `kamt`, `kant`, `kanh` | ကမ် `kam`, `kan` | ကမ်း `kamm`, `kam`, `kann`, `kan` |
 | an (ံ) | ကံ့ `kant`, `kanh` | ကံ `kan` | — |
 | ein (ိမ်) | ကိမ့် `kaint`, `keinh`, `keint` | ကိမ် `kein`, `kain`, `keain` | ကိမ်း `kame` |
 | on (ုမ်) | ကုမ့် `kont`, `koont`, `konh` | ကုမ် `kome`, `kone` | ကုမ်း `kome`, `kone` |
 | on (ုံ) | ကုံ့ `kont`, `koont`, `konh` | ကုံ `kone`, `kome` | ကုံး `kone`, `kome` |
-| on (ွန်) | — | ကွန် `kon` | — |
+| on (ွန်) | ကွန့် `kunt` | ကွန် `kon`, `kun` | ကွန်း `koon` |
+| on (ွမ်) | ကွမ့် `kwamt` | ကွမ် `kwam` | ကွမ်း `kwam`, `kwamm`, `kun` |
+| on (ွံ) | ကွံ့ `kunt` | ကွံ `kun`, `kon` | — |
 
 ## Stop endings (one tone only, shown with က)
 
@@ -63,6 +71,7 @@ These Burmese spellings sound like a row above and show up as extra candidates.
 | ate | ကိတ်, ကိပ် | `kate`, `keik`, `kake`, `kade`, `kape` |
 | oke | ကုတ်, ကုပ် (ကုက် rare, last) | `kote`, `koke`, `kode`, `kope`, `koat` |
 | ut | ကွတ် | `kut` (ကျွတ် `kyut`) |
+| ut (ွပ်) | ကွပ် | `kut`, `koot` (သွပ် `thoot`) |
 | out | ကောက် | `kout`, `kauk` |
 | ike | ကိုက် | `kite`, `kike` |
 
@@ -144,3 +153,5 @@ Whole words typed as English or loan words. These are not syllable rules.
 | `aw` | ဪ | oh! |
 | `ay` | ဧ | as in ဧပြီ |
 | `tone` | သုံး | three (also `thone`) |
+| `gyi` | ကြီး | big (spoken form) |
+| `tut`, `toot` | သွပ် | zinc (spoken form) |
