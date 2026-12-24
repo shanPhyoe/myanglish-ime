@@ -31,6 +31,7 @@ let consonants: [Consonant] = [
     Consonant(burmese: "ဎ", spellings: ["d"]),
     Consonant(burmese: "ဏ", spellings: ["n"]),
     Consonant(burmese: "ဠ", spellings: ["l"]),
+    Consonant(burmese: "ဉ", spellings: ["ny"]),
     Consonant(burmese: "အ", spellings: [""]),
 ]
 
@@ -121,6 +122,18 @@ let vowels: [Vowel] = [
     Vowel(tone: .short, burmese: "ွပ်", spellings: ["ut", "oot"]),
     Vowel(tone: .short, burmese: "ဉ့်", spellings: ["int"]),
     Vowel(tone: .low, burmese: "ဉ်", spellings: ["in"]),
+    Vowel(tone: .high, burmese: "ဉ်း", spellings: ["in"]),
+    Vowel(tone: .short, burmese: "ယ့်", spellings: ["ae", "alt"]),
+    Vowel(tone: .low, burmese: "ိုလ်", spellings: ["o", "ol"]),
+    Vowel(tone: .short, burmese: "ာတ်", spellings: ["at"]),
+    Vowel(tone: .short, burmese: "ေတ်", spellings: ["it"]),
+    Vowel(tone: .low, burmese: "ုဏ်", spellings: ["one"]),
+    Vowel(tone: .low, burmese: "ာဉ်", spellings: ["in"]),
+    Vowel(tone: .low, burmese: "ာန်", spellings: ["an"]),
+    Vowel(tone: .high, burmese: "ာန်း", spellings: ["an"]),
+    Vowel(tone: .low, burmese: "ာယ်", spellings: ["al", "l"]),
+    Vowel(tone: .short, burmese: "ုဒ်", spellings: ["ote", "oke"]),
+    Vowel(tone: .low, burmese: "ာဏ်", spellings: ["an"]),
 ]
 
 let medials: [Medial] = [

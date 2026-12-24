@@ -13,7 +13,10 @@ public final class UserMemory {
     }
 
     public func record(typed: String, picked: String) {
-        picks[typed, default: [:]][picked, default: 0] += 1
+        let counts = picks[typed, default: [:]]
+        let top = counts.values.max() ?? 0
+        let current = counts[picked] ?? 0
+        picks[typed, default: [:]][picked] = current == top && current > 0 ? current + 1 : top + 1
         save()
     }
 
