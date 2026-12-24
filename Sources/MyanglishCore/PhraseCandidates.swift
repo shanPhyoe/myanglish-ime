@@ -29,7 +29,14 @@ public func phraseCandidates(for input: String) -> [String] {
             split += rankedPhrases(for: pieces)
         }
     }
-    let first = best(oneSyllable, keep: maxCandidates)
+    let loans = (loanWords[input.lowercased()] ?? []).map { word in
+        Phrase(text: word, score: 0)
+    }
+    let first = loans + best(oneSyllable, keep: maxCandidates).filter { phrase in
+        !loans.contains { loan in
+            loan.text == phrase.text
+        }
+    }
     let rest = best(split, keep: maxCandidates).filter { phrase in
         !first.contains { chosen in
             chosen.text == phrase.text
