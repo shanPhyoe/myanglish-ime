@@ -62,7 +62,7 @@ These come after the common endings, so they only come first when the dictionary
 | ုဒ် | ပုဒ်မ | `ote`, `oke` |
 | ာဏ် | ဉာဏ် | `an` |
 
-English loan words (number, card, league) are not here yet.
+English loan words (number, card, league) are in the loan-word list instead, see below.
 
 ## Same sound, different spelling
 
@@ -175,3 +175,15 @@ Whole words typed as English or loan words. These are not syllable rules.
 | `tone` | သုံး | three (also `thone`) |
 | `gyi` | ကြီး | big (spoken form) |
 | `tut`, `toot` | သွပ် | zinc (spoken form) |
+
+## Loan words
+
+Type the English spelling of a loan word and its Burmese spelling comes first. The list is in `Sources/MyanglishCore/LoanWords.swift`; every entry must be in the dictionary.
+
+| Typed | Burmese |
+|---|---|
+| `number` | နံပါတ် |
+| `league` | လိဂ် |
+| `buddha` | ဗုဒ္ဓ |
+| `computer` | ကွန်ပျူတာ |
+| `phone` + `number` | ဖုန်းနံပါတ် |

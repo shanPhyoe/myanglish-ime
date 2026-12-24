@@ -32,7 +32,9 @@ func buildTable() -> [String: [String]] {
         }
     }
 
-    for (spelling, words) in wordShortcuts {
+    for (spelling, words) in wordShortcuts.merging(loanWords, uniquingKeysWith: { shortcut, loan in
+        loan + shortcut
+    }) {
         let others = table[spelling, default: []].filter { syllable in
             !words.contains(syllable)
         }
