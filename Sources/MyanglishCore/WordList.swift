@@ -7,11 +7,13 @@ struct DictionaryWord {
 
 struct WordList {
     let words: [String: DictionaryWord]
+    let exactWords: Set<String>
     let prefixes: Set<String>
     let unknownScore: Double
 
     init(data: String) {
         var counts: [String: (word: String, count: Int)] = [:]
+        var exactWords: Set<String> = []
         var total = 0
         for line in data.split(separator: "\n") {
             let parts = line.split(separator: "\t")
@@ -19,6 +21,7 @@ struct WordList {
                 continue
             }
             total += count
+            exactWords.insert(String(parts[0]))
             let key = normalize(String(parts[0]))
             if count > counts[key]?.count ?? 0 {
                 counts[key] = (String(parts[0]), count)
@@ -36,6 +39,7 @@ struct WordList {
             }
         }
         self.words = words
+        self.exactWords = exactWords
         self.prefixes = prefixes
         self.unknownScore = log(0.1 / Double(total))
     }
