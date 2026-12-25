@@ -2,11 +2,14 @@ import Cocoa
 
 final class CandidatePanel: NSObject {
     var onPick: ((Int) -> Void)?
+    var onAction: (() -> Void)?
 
     private let panel: NSPanel
     private let stack = NSStackView()
     private let font = NSFont(name: "Myanmar Sangam MN", size: 16) ?? NSFont.systemFont(ofSize: 16)
     private let numberFont = NSFont.monospacedDigitSystemFont(ofSize: 13, weight: .regular)
+    private let actionFont = NSFont.systemFont(ofSize: 13)
+    private let actionTag = -1
 
     override init() {
         panel = NSPanel(contentRect: .zero, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: true)
@@ -39,16 +42,21 @@ final class CandidatePanel: NSObject {
         panel.contentView = background
     }
 
-    func show(_ candidates: [String], highlighted: Int, below cursor: NSRect) {
+    func show(_ candidates: [String], highlighted: Int, action: (key: String, title: String)?, below cursor: NSRect) {
         for row in stack.arrangedSubviews {
             stack.removeArrangedSubview(row)
             row.removeFromSuperview()
         }
         for (index, candidate) in candidates.enumerated() {
-            let row = makeRow(number: index + 1, text: candidate, isHighlighted: index == highlighted)
-            stack.addArrangedSubview(row)
-            row.leadingAnchor.constraint(equalTo: stack.leadingAnchor, constant: stack.edgeInsets.left).isActive = true
-            row.trailingAnchor.constraint(equalTo: stack.trailingAnchor, constant: -stack.edgeInsets.right).isActive = true
+            let row = makeRow(key: "\(index + 1)", text: candidate, font: font, isHighlighted: index == highlighted)
+            row.tag = index
+            add(row)
+        }
+        if let action {
+            add(Separator())
+            let actionRow = makeRow(key: action.key, text: action.title, font: actionFont, isHighlighted: false)
+            actionRow.tag = actionTag
+            add(actionRow)
         }
 
         let size = fittedSize()
@@ -61,8 +69,14 @@ final class CandidatePanel: NSObject {
         panel.orderOut(nil)
     }
 
-    private func makeRow(number: Int, text: String, isHighlighted: Bool) -> NSView {
-        let label = NSTextField(labelWithAttributedString: rowText(number: number, text: text, isHighlighted: isHighlighted))
+    private func add(_ row: NSView) {
+        stack.addArrangedSubview(row)
+        row.leadingAnchor.constraint(equalTo: stack.leadingAnchor, constant: stack.edgeInsets.left).isActive = true
+        row.trailingAnchor.constraint(equalTo: stack.trailingAnchor, constant: -stack.edgeInsets.right).isActive = true
+    }
+
+    private func makeRow(key: String, text: String, font: NSFont, isHighlighted: Bool) -> NSTextField {
+        let label = NSTextField(labelWithAttributedString: rowText(key: key, text: text, font: font, isHighlighted: isHighlighted))
         label.alignment = .left
         label.maximumNumberOfLines = 1
         label.lineBreakMode = .byClipping
@@ -71,7 +85,6 @@ final class CandidatePanel: NSObject {
         label.backgroundColor = .selectedContentBackgroundColor
         label.wantsLayer = true
         label.layer?.cornerRadius = 4
-        label.tag = number - 1
         label.addGestureRecognizer(NSClickGestureRecognizer(target: self, action: #selector(rowClicked(_:))))
         return label
     }
@@ -94,10 +107,10 @@ final class CandidatePanel: NSObject {
         )
     }
 
-    private func rowText(number: Int, text: String, isHighlighted: Bool) -> NSAttributedString {
+    private func rowText(key: String, text: String, font: NSFont, isHighlighted: Bool) -> NSAttributedString {
         let textColor: NSColor = isHighlighted ? .white : .labelColor
         let numberColor: NSColor = isHighlighted ? .white : .secondaryLabelColor
-        let result = NSMutableAttributedString(string: " \(number)  ", attributes: [.font: numberFont, .foregroundColor: numberColor])
+        let result = NSMutableAttributedString(string: " \(key)  ", attributes: [.font: numberFont, .foregroundColor: numberColor])
         result.append(NSAttributedString(string: "\(text) ", attributes: [.font: font, .foregroundColor: textColor]))
         let leftAligned = NSMutableParagraphStyle()
         leftAligned.alignment = .left
@@ -121,8 +134,28 @@ final class CandidatePanel: NSObject {
     }
 
     @objc private func rowClicked(_ gesture: NSClickGestureRecognizer) {
-        if let index = gesture.view?.tag {
+        guard let index = gesture.view?.tag else {
+            return
+        }
+        if index == actionTag {
+            onAction?()
+        } else {
             onPick?(index)
         }
+    }
+}
+
+final class Separator: NSBox {
+    init() {
+        super.init(frame: .zero)
+        boxType = .separator
+    }
+
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) is not used")
+    }
+
+    override var intrinsicContentSize: NSSize {
+        NSSize(width: NSView.noIntrinsicMetric, height: 1)
     }
 }

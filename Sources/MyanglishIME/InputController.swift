@@ -16,11 +16,15 @@ let noReplacement = NSRange(location: NSNotFound, length: 0)
 
 @objc(MyanglishInputController)
 class MyanglishInputController: IMKInputController {
-    private var composer = Composer(memory: userMemory)
+    private var composer = Composer(memory: userMemory, customWords: customWords)
     private var highlighted = 0
 
     override func handle(_ event: NSEvent!, client sender: Any!) -> Bool {
         guard let event, event.type == .keyDown, let client = sender as? IMKTextInput else {
+            return false
+        }
+
+        if customWordsWindow.isEditingMyanglish {
             return false
         }
 
@@ -37,6 +41,10 @@ class MyanglishInputController: IMKInputController {
         }
 
         if let key = event.characters?.first, key.isASCII, let digit = key.wholeNumberValue {
+            if digit == 0 && canSetCustomWord {
+                setCustomWord(client)
+                return true
+            }
             if composer.candidates.isEmpty {
                 composer.type(key)
                 highlighted = 0
@@ -85,6 +93,18 @@ class MyanglishInputController: IMKInputController {
         }
     }
 
+    override func menu() -> NSMenu! {
+        let menu = NSMenu()
+        let item = NSMenuItem(title: "Custom Words…", action: #selector(showCustomWords(_:)), keyEquivalent: "")
+        item.target = self
+        menu.addItem(item)
+        return menu
+    }
+
+    @objc func showCustomWords(_ sender: Any?) {
+        customWordsWindow.show()
+    }
+
     override func commitComposition(_ sender: Any!) {
         guard let client = sender as? IMKTextInput, !composer.isEmpty else {
             return
@@ -95,14 +115,34 @@ class MyanglishInputController: IMKInputController {
     private func refresh(_ client: IMKTextInput) {
         let cursor = NSRange(location: composer.typed.utf16.count, length: 0)
         client.setMarkedText(composer.typed, selectionRange: cursor, replacementRange: noReplacement)
-        if composer.candidates.isEmpty {
+        if composer.isEmpty {
             candidatePanel.hide()
             return
         }
         candidatePanel.onPick = { [weak self] index in
             self?.pick(index, into: client)
         }
-        candidatePanel.show(composer.candidates, highlighted: highlighted, below: cursorRect(in: client))
+        candidatePanel.onAction = { [weak self] in
+            self?.setCustomWord(client)
+        }
+        let action = canSetCustomWord ? (key: "0", title: "Set custom word…") : nil
+        candidatePanel.show(composer.candidates, highlighted: highlighted, action: action, below: cursorRect(in: client))
+    }
+
+    private var canSetCustomWord: Bool {
+        let hasLetter = composer.typed.contains { character in
+            character.isLetter
+        }
+        return hasLetter && !customWordsWindow.isInFront
+    }
+
+    private func setCustomWord(_ client: IMKTextInput) {
+        let typed = composer.typed
+        composer.cancel()
+        highlighted = 0
+        candidatePanel.hide()
+        client.setMarkedText("", selectionRange: NSRange(location: 0, length: 0), replacementRange: noReplacement)
+        customWordsWindow.show(prefill: typed)
     }
 
     private func pick(_ index: Int, into client: IMKTextInput) {

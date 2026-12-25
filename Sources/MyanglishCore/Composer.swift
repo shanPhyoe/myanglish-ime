@@ -1,16 +1,23 @@
 public struct Composer {
     public private(set) var typed = "" {
         didSet {
-            candidates = memory.rank(phraseCandidates(for: typed), for: typed)
+            let custom = customWords.words(for: typed)
+            let others = phraseCandidates(for: typed).filter { word in
+                !custom.contains(word)
+            }
+            let ranked = memory.rank(custom, for: typed) + memory.rank(others, for: typed)
+            candidates = Array(ranked.prefix(maxCandidates))
         }
     }
 
     public private(set) var candidates: [String] = []
 
     private let memory: UserMemory
+    private let customWords: CustomWords
 
-    public init(memory: UserMemory = UserMemory()) {
+    public init(memory: UserMemory = UserMemory(), customWords: CustomWords = CustomWords()) {
         self.memory = memory
+        self.customWords = customWords
     }
 
     public var isEmpty: Bool {
