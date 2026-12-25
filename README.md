@@ -16,6 +16,8 @@ mingalarbar  →  မင်္ဂလာပါ
 - Kinzi and stacked letters from plain spelling: `thammata` → သမ္မတ
 - Remembers the words you pick and shows them first next time
 - Burmese numbers: `2026` → ၂၀၂၆
+- Loan words spelled the English way: `computer` → ကွန်ပျူတာ
+- Custom words: set your own Burmese for any Myanglish word
 
 ## Keys
 
@@ -24,12 +26,17 @@ mingalarbar  →  မင်္ဂလာပါ
 | letters | build the word (shown underlined) |
 | space or Enter | type the highlighted candidate |
 | 1–9 | type that candidate (when the list is showing) |
+| 0 | set a custom word for what you typed |
 | ↑ / ↓ | move the highlight |
 | Shift+Enter | type the letters or digits as typed (English) |
 | Delete | remove the last letter |
 | Esc | close the list and type the letters as typed (English) |
 
 Digits with no list showing become Burmese numbers on space or Enter.
+
+## Custom words
+
+Press **0** while typing (or click the last row of the list), or open **ေA → Custom Words…** in the menu bar. Type the Burmese with Myanglish or the on-screen Myanmar keyboard, then press Enter. Custom words show first in the list.
 
 Spelling rules are in [docs/romanization.md](docs/romanization.md).
 
@@ -41,7 +48,7 @@ Spelling rules are in [docs/romanization.md](docs/romanization.md).
 
 Then: System Settings → Keyboard → Input Sources → Edit → **+** → Burmese → **Myanglish**.
 
-Run the script again after pulling changes. Your learned picks are kept in `~/Library/Application Support/Myanglish/learned.json`.
+Run the script again after pulling changes. Your learned picks and custom words are kept in `~/Library/Application Support/Myanglish/` (`learned.json`, `custom.json`).
 
 ## Develop
 
