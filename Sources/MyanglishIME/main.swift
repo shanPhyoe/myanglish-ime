@@ -8,8 +8,12 @@ let server = IMKServer(name: connectionName, bundleIdentifier: Bundle.main.bundl
 
 let candidatePanel = CandidatePanel()
 
-let memoryFile = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-    .appendingPathComponent("Myanglish")
+let realHome = getpwuid(getuid()).map { entry in
+    String(cString: entry.pointee.pw_dir)
+} ?? NSHomeDirectory()
+
+let memoryFile = URL(fileURLWithPath: realHome)
+    .appendingPathComponent("Library/Application Support/Myanglish")
     .appendingPathComponent("learned.json")
 
 let userMemory = UserMemory(fileURL: memoryFile)

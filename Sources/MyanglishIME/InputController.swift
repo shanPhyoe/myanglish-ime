@@ -1,3 +1,4 @@
+import Carbon
 import Cocoa
 import InputMethodKit
 import MyanglishCore
@@ -21,6 +22,15 @@ class MyanglishInputController: IMKInputController {
 
     override func handle(_ event: NSEvent!, client sender: Any!) -> Bool {
         guard let event, event.type == .keyDown, let client = sender as? IMKTextInput else {
+            return false
+        }
+
+        if IsSecureEventInputEnabled() {
+            if !composer.isEmpty {
+                composer.cancel()
+                candidatePanel.hide()
+                client.setMarkedText("", selectionRange: NSRange(location: 0, length: 0), replacementRange: noReplacement)
+            }
             return false
         }
 
