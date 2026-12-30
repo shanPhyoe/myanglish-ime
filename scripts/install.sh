@@ -5,15 +5,17 @@ cd "$(dirname "$0")/.."
 APP=.build/Myanglish.app
 DEST="$HOME/Library/Input Methods"
 
-swift build -c release --product MyanglishIME
+ARCHS=(--arch arm64 --arch x86_64)
+swift build -c release --product MyanglishIME "${ARCHS[@]}"
+BIN="$(swift build -c release "${ARCHS[@]}" --show-bin-path)"
 
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
-cp .build/release/MyanglishIME "$APP/Contents/MacOS/"
+cp "$BIN/MyanglishIME" "$APP/Contents/MacOS/"
 cp IME/Info.plist "$APP/Contents/"
 cp IME/icon.tiff "$APP/Contents/Resources/"
 cp data/myWord-LICENSE.txt "$APP/Contents/Resources/"
-codesign --force --sign - "$APP"
+codesign --force --sign - --entitlements IME/Myanglish.entitlements "$APP"
 
 pkill -x MyanglishIME || true
 mkdir -p "$DEST"

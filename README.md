@@ -40,7 +40,22 @@ Press **0** while typing (or click the last row of the list), or open **ေA →
 
 Spelling rules are in [docs/romanization.md](docs/romanization.md).
 
+## Privacy
+
+macOS warns that the developer "can access anything you type" for every input method not made by Apple. Here is what Myanglish actually does:
+
+- **Nothing leaves your Mac.** There is no network code, and the App Sandbox blocks network access, so macOS itself stops it from going online.
+- **No keystroke logging.** Myanglish only remembers which Burmese word you picked for a Myanglish spelling (`learned.json`) and the custom words you add (`custom.json`). Both are plain JSON in `~/Library/Application Support/Myanglish/`, so you can read or delete them anytime.
+- **Password fields are ignored.** When macOS turns on secure input (password fields), Myanglish passes every key through untouched.
+- **Sandboxed.** It can only read and write its own folder above. Check with:
+
+```sh
+codesign -d --entitlements - ~/Library/Input\ Methods/Myanglish.app
+```
+
 ## Install
+
+Requires macOS 14 Sonoma or later. Runs on Apple Silicon and Intel Macs.
 
 ```sh
 ./scripts/install.sh
